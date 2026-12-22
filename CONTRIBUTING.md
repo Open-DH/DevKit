@@ -13,6 +13,5 @@
 
 ## How a change gets in
 
-`main` on GitHub is a copy: it follows the project's own Git server, which is where changes are
-merged. Open pull requests here as usual. They are reviewed here, applied there with your name on
-the commit, and arrive in `main` from there, so a pull request is closed rather than merged.
+This GitHub repository is the source of truth. Fork it, work on a branch, and open a pull request
+against `main`. Pull requests are reviewed and merged here, and your commits keep your name.

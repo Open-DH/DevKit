@@ -37,8 +37,12 @@ reports each file as `ok`, `missing` or `mismatch`. `emulator prepare` makes the
 builds nothing unless all three match, so you always know which software you are testing on.
 
 The one tested profile is `usa-sop-10.031`: software `DH.USA.SOP.10.031` for the North American
-9.2-inch unit. An image taken from a unit that has mounted `/boot` for writing will not match,
-even with the same version: file system bookkeeping changes the hash.
+9.2-inch unit. Its hashes are those of the partition images as the vendor ships them.
+
+Mounting an image, even once, changes its hash although every file inside stays the same: the
+file system notes the time and counts the mount. Read images with `debugfs`, or work on a copy.
+An image read back from a used unit will not match for the same reason, even with the same
+version. If a profile lists such a copy under `also_sha256`, it is accepted too.
 
 ## Other regions and versions
 
