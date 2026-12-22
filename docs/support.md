@@ -4,7 +4,7 @@
 
 | | Tested | Untested |
 |---|---|---|
-| Head unit software | `DH.USA.SOP.10.031` (North America, 9.2-inch). Korea and the Middle East start and run the sample app: [regions](regions.md) | every other region and version; the 8-inch unit is a different product and is not supported |
+| Head unit software | `DH.USA.SOP.10.031` (North America, 9.2-inch) | every other region and version; the 8-inch unit is a different product and is not supported |
 | Computer | x86-64 with KVM | no KVM; ARM |
 | System | Fedora 44, QEMU 10.2.2, Python 3.14 | everything else |
 | Languages | C | C++ is not available |
@@ -35,6 +35,9 @@ certify:
 - live CarPlay or any other phone connection: the simulated phone is a script, not a phone;
 - timing of the vehicle's controller, start-up time, heat or long-term stability;
 - that a program is safe or compatible with any vehicle.
+
+A result also belongs to one region's software. Korea and the Middle East start and run the sample
+app too: [regions](regions.md) has what was tried on each.
 
 ## Not included
 
