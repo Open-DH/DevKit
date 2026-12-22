@@ -1,0 +1,873 @@
+{
+ "id": "precise-gcc46-glibc215-1",
+ "distribution": "Ubuntu 12.04 LTS (precise)",
+ "base_urls": [
+  "https://old-releases.ubuntu.com/ubuntu/",
+  "http://archive.ubuntu.com/ubuntu/"
+ ],
+ "release_sha256": "a4af9f32df50f306923e6191b26c46e8cd01b787506c51864795d0d8d6edda6f",
+ "release_signing_key": "630239CC130E1A7FD81A27B140976EAF437D05B5",
+ "note": "Every hash comes from the signed precise Release file. Packages are fetched by the developer from Ubuntu; none is redistributed here.",
+ "packages": [
+  {
+   "role": "tools",
+   "package": "gcc-4.6",
+   "version": "4.6.3-1ubuntu5",
+   "arch": "amd64",
+   "source": "gcc-4.6",
+   "path": "pool/main/g/gcc-4.6/gcc-4.6_4.6.3-1ubuntu5_amd64.deb",
+   "size": 7572152,
+   "sha256": "ac9344b8ec6cae36696e705b3abcb4d918c51a7a1e49e91fbea6ecb7a1b47f6f"
+  },
+  {
+   "role": "tools",
+   "package": "gcc-4.6-base",
+   "version": "4.6.3-1ubuntu5",
+   "arch": "amd64",
+   "source": "gcc-4.6",
+   "path": "pool/main/g/gcc-4.6/gcc-4.6-base_4.6.3-1ubuntu5_amd64.deb",
+   "size": 15320,
+   "sha256": "ab0531d9ad0bba2b6f746a48b156de8f5733803b5737b4ab7bf7d6e7bd3738d6"
+  },
+  {
+   "role": "tools",
+   "package": "cpp-4.6",
+   "version": "4.6.3-1ubuntu5",
+   "arch": "amd64",
+   "source": "gcc-4.6",
+   "path": "pool/main/g/gcc-4.6/cpp-4.6_4.6.3-1ubuntu5_amd64.deb",
+   "size": 4835634,
+   "sha256": "ca1972d8b33b1da9b2fe5c7f4898e7c55056197321ca79c2cf783e51f8b5d222"
+  },
+  {
+   "role": "tools",
+   "package": "gcc-4.6-multilib",
+   "version": "4.6.3-1ubuntu5",
+   "arch": "amd64",
+   "source": "gcc-4.6",
+   "path": "pool/main/g/gcc-4.6/gcc-4.6-multilib_4.6.3-1ubuntu5_amd64.deb",
+   "size": 2533502,
+   "sha256": "aeb107425de0d935a547c6a93259b6ab6c863963e3e14d10346a6257b80d362a"
+  },
+  {
+   "role": "tools",
+   "package": "binutils",
+   "version": "2.22-6ubuntu1",
+   "arch": "amd64",
+   "source": "binutils",
+   "path": "pool/main/b/binutils/binutils_2.22-6ubuntu1_amd64.deb",
+   "size": 2643332,
+   "sha256": "a85b2da020d044b43b5d5cd4300e07a4d4464e5ca54d7e664edd62ad148fdb7e"
+  },
+  {
+   "role": "tools",
+   "package": "libgmp10",
+   "version": "2:5.0.2+dfsg-2ubuntu1",
+   "arch": "amd64",
+   "source": "gmp",
+   "path": "pool/main/g/gmp/libgmp10_5.0.2+dfsg-2ubuntu1_amd64.deb",
+   "size": 238198,
+   "sha256": "d70a15b9f294716870761388148829bb6502ebacbdd0d0eb3e2642f4196e4faf"
+  },
+  {
+   "role": "tools",
+   "package": "libmpc2",
+   "version": "0.9-4",
+   "arch": "amd64",
+   "source": "mpclib",
+   "path": "pool/main/m/mpclib/libmpc2_0.9-4_amd64.deb",
+   "size": 39484,
+   "sha256": "95f7d3525356b56d615b5c9899945bdd081d3740e3666a180db14bb685da521d"
+  },
+  {
+   "role": "tools",
+   "package": "libmpfr4",
+   "version": "3.1.0-3ubuntu2",
+   "arch": "amd64",
+   "source": "mpfr4",
+   "path": "pool/main/m/mpfr4/libmpfr4_3.1.0-3ubuntu2_amd64.deb",
+   "size": 200654,
+   "sha256": "3f65f36143f9acf139b5d25190668605ad1056a58a5228b8ee6e87a5156713bb"
+  },
+  {
+   "role": "tools",
+   "package": "zlib1g",
+   "version": "1:1.2.3.4.dfsg-3ubuntu4",
+   "arch": "amd64",
+   "source": "zlib",
+   "path": "pool/main/z/zlib/zlib1g_1.2.3.4.dfsg-3ubuntu4_amd64.deb",
+   "size": 52320,
+   "sha256": "af0c73bd8d99f280a54570bc2008fccc57be5b6c9f3e1418c34497a8d5a2ffba"
+  },
+  {
+   "role": "sysroot",
+   "package": "libc6",
+   "version": "2.15-0ubuntu10",
+   "arch": "i386",
+   "source": "eglibc",
+   "path": "pool/main/e/eglibc/libc6_2.15-0ubuntu10_i386.deb",
+   "size": 3788146,
+   "sha256": "051fa85e11b0aaf4ad3fd579bfb1c5f94870b7a2cf93aa518e6f4c10a6232fa2"
+  },
+  {
+   "role": "sysroot",
+   "package": "libc6-dev",
+   "version": "2.15-0ubuntu10",
+   "arch": "i386",
+   "source": "eglibc",
+   "path": "pool/main/e/eglibc/libc6-dev_2.15-0ubuntu10_i386.deb",
+   "size": 5062878,
+   "sha256": "7de5110cdd537dc1a8aaf6cb499a0c6fa946e13991668f728f27a91039fc3a47"
+  },
+  {
+   "role": "sysroot",
+   "package": "linux-libc-dev",
+   "version": "3.2.0-23.36",
+   "arch": "i386",
+   "source": "linux",
+   "path": "pool/main/l/linux/linux-libc-dev_3.2.0-23.36_i386.deb",
+   "size": 827638,
+   "sha256": "91b11684aba6b8ae37544a802c1a7d55ce2b7e713193c0c7b0f1a9b519bad775"
+  },
+  {
+   "role": "sysroot",
+   "package": "libgcc1",
+   "version": "1:4.6.3-1ubuntu5",
+   "arch": "i386",
+   "source": "gcc-4.6",
+   "path": "pool/main/g/gcc-4.6/libgcc1_4.6.3-1ubuntu5_i386.deb",
+   "size": 54296,
+   "sha256": "8c9693764c2589464774df820713fefca82499ca38c2f0cb1b17a679a744e009"
+  },
+  {
+   "role": "sysroot",
+   "package": "zlib1g",
+   "version": "1:1.2.3.4.dfsg-3ubuntu4",
+   "arch": "i386",
+   "source": "zlib",
+   "path": "pool/main/z/zlib/zlib1g_1.2.3.4.dfsg-3ubuntu4_i386.deb",
+   "size": 51056,
+   "sha256": "bc34d01db93e13db17cb40094aeaf3f7835ba0d412341f7f31830f6241e2cbac"
+  },
+  {
+   "role": "sysroot",
+   "package": "libx11-6",
+   "version": "2:1.4.99.1-0ubuntu2",
+   "arch": "i386",
+   "source": "libx11",
+   "path": "pool/main/libx/libx11/libx11-6_1.4.99.1-0ubuntu2_i386.deb",
+   "size": 769504,
+   "sha256": "9c7bf35424c5dbe559ac6a0d58f3bb0c2d312d07e06104d83519ab6792fcf281"
+  },
+  {
+   "role": "sysroot",
+   "package": "libx11-dev",
+   "version": "2:1.4.99.1-0ubuntu2",
+   "arch": "i386",
+   "source": "libx11",
+   "path": "pool/main/libx/libx11/libx11-dev_1.4.99.1-0ubuntu2_i386.deb",
+   "size": 893574,
+   "sha256": "8bbd744ad616aa07258e5e1e233768706103ff2347404d49d7060ed88ee56a13"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxau6",
+   "version": "1:1.0.6-4",
+   "arch": "i386",
+   "source": "libxau",
+   "path": "pool/main/libx/libxau/libxau6_1.0.6-4_i386.deb",
+   "size": 8344,
+   "sha256": "e470b82fd45cf46441902d5f539466677cfd4f7baf60ab4e5e91dd44737a043f"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxau-dev",
+   "version": "1:1.0.6-4",
+   "arch": "i386",
+   "source": "libxau",
+   "path": "pool/main/libx/libxau/libxau-dev_1.0.6-4_i386.deb",
+   "size": 10198,
+   "sha256": "b6966647047320ac5249deeb69dd223181a34ce15df3a72c0a186064921311ac"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxdmcp6",
+   "version": "1:1.1.0-4",
+   "arch": "i386",
+   "source": "libxdmcp",
+   "path": "pool/main/libx/libxdmcp/libxdmcp6_1.1.0-4_i386.deb",
+   "size": 12966,
+   "sha256": "2abf164856258121f868444f5138a34d2c2ff5cced24252263e72d394d3a385d"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxdmcp-dev",
+   "version": "1:1.1.0-4",
+   "arch": "i386",
+   "source": "libxdmcp",
+   "path": "pool/main/libx/libxdmcp/libxdmcp-dev_1.1.0-4_i386.deb",
+   "size": 26534,
+   "sha256": "859e5a85ef70635e4edb4bbd0ba68fc3733e49935d576f74b153942c8d7d2b18"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxcb1",
+   "version": "1.8.1-1",
+   "arch": "i386",
+   "source": "libxcb",
+   "path": "pool/main/libx/libxcb/libxcb1_1.8.1-1_i386.deb",
+   "size": 48510,
+   "sha256": "e19e51bcb27ef5204b123ac84e8dc5221b2b8dd2c04fede25a21d98f2c372811"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxcb1-dev",
+   "version": "1.8.1-1",
+   "arch": "i386",
+   "source": "libxcb",
+   "path": "pool/main/libx/libxcb/libxcb1-dev_1.8.1-1_i386.deb",
+   "size": 82444,
+   "sha256": "7d5b8cd15565035ca37227c3f27f866c9148b210df582ca2bbb5b33f4e60a3f0"
+  },
+  {
+   "role": "sysroot",
+   "package": "x11proto-core-dev",
+   "version": "7.0.22-1",
+   "arch": "all",
+   "source": "x11proto-core",
+   "path": "pool/main/x/x11proto-core/x11proto-core-dev_7.0.22-1_all.deb",
+   "size": 299170,
+   "sha256": "aa5fa54a2b7105d11039c0e1ececc928a0fd5e7250bf0645917f8a54e9d37464"
+  },
+  {
+   "role": "sysroot",
+   "package": "x11proto-kb-dev",
+   "version": "1.0.5-2",
+   "arch": "all",
+   "source": "x11proto-kb",
+   "path": "pool/main/x/x11proto-kb/x11proto-kb-dev_1.0.5-2_all.deb",
+   "size": 27618,
+   "sha256": "9854fe498ab02dc5c5b7719b1e42e5a81bc4ca5498fd6628f3eab101996e4be0"
+  },
+  {
+   "role": "sysroot",
+   "package": "x11proto-input-dev",
+   "version": "2.1.99.6-1",
+   "arch": "all",
+   "source": "x11proto-input",
+   "path": "pool/main/x/x11proto-input/x11proto-input-dev_2.1.99.6-1_all.deb",
+   "size": 132758,
+   "sha256": "624e6df094bd717ce57df4e9dd3923fb2099cba396df387882c330c30df6e913"
+  },
+  {
+   "role": "sysroot",
+   "package": "x11proto-xext-dev",
+   "version": "7.2.0-3",
+   "arch": "all",
+   "source": "x11proto-xext",
+   "path": "pool/main/x/x11proto-xext/x11proto-xext-dev_7.2.0-3_all.deb",
+   "size": 253206,
+   "sha256": "2dae15ace82ed0d274288df12921c16c46ff14fc07f424f5e862a8e2cd417577"
+  },
+  {
+   "role": "sysroot",
+   "package": "x11proto-render-dev",
+   "version": "2:0.11.1-2",
+   "arch": "all",
+   "source": "x11proto-render",
+   "path": "pool/main/x/x11proto-render/x11proto-render-dev_0.11.1-2_all.deb",
+   "size": 20148,
+   "sha256": "02080f5bb875bb1cd6e78a09e5b317ced150523596d4df47cc2767fc28fb5173"
+  },
+  {
+   "role": "sysroot",
+   "package": "x11proto-record-dev",
+   "version": "1.14.1-2",
+   "arch": "all",
+   "source": "x11proto-record",
+   "path": "pool/main/x/x11proto-record/x11proto-record-dev_1.14.1-2_all.deb",
+   "size": 31950,
+   "sha256": "4b2ed42f9f765fe101da28947a47bf9f7dba621147ade8872216dccc66e8062c"
+  },
+  {
+   "role": "sysroot",
+   "package": "x11proto-fixes-dev",
+   "version": "1:5.0-2ubuntu1",
+   "arch": "all",
+   "source": "x11proto-fixes",
+   "path": "pool/main/x/x11proto-fixes/x11proto-fixes-dev_5.0-2ubuntu1_all.deb",
+   "size": 15522,
+   "sha256": "5e01676c086a0257b08e3f2289053e6d9accce3cef50225a91c8627ae37cfe19"
+  },
+  {
+   "role": "sysroot",
+   "package": "x11proto-damage-dev",
+   "version": "1:1.2.1-2",
+   "arch": "all",
+   "source": "x11proto-damage",
+   "path": "pool/main/x/x11proto-damage/x11proto-damage-dev_1.2.1-2_all.deb",
+   "size": 8286,
+   "sha256": "6904141f2b11e0f2fb287dc821130a8eddff8e509b2a647c355b467a4f6860d4"
+  },
+  {
+   "role": "sysroot",
+   "package": "xtrans-dev",
+   "version": "1.2.6-2",
+   "arch": "all",
+   "source": "xtrans",
+   "path": "pool/main/x/xtrans/xtrans-dev_1.2.6-2_all.deb",
+   "size": 82858,
+   "sha256": "70eecd6c21433a0bcfe4eea4cfe5853ae7a08f50fc2e9e217e3524d8168bf71b"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxext6",
+   "version": "2:1.3.0-3build1",
+   "arch": "i386",
+   "source": "libxext",
+   "path": "pool/main/libx/libxext/libxext6_1.3.0-3build1_i386.deb",
+   "size": 33664,
+   "sha256": "2aea80c72a84d769c1f17b947dcbcbac837841a0076c869070fb20daeb6b518f"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxext-dev",
+   "version": "2:1.3.0-3build1",
+   "arch": "i386",
+   "source": "libxext",
+   "path": "pool/main/libx/libxext/libxext-dev_1.3.0-3build1_i386.deb",
+   "size": 150052,
+   "sha256": "a082f7b86b6c8d8026ddc5811ab86d9987ab00d93491b62bf677df5d6a69be10"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxfixes3",
+   "version": "1:5.0-4ubuntu4",
+   "arch": "i386",
+   "source": "libxfixes",
+   "path": "pool/main/libx/libxfixes/libxfixes3_5.0-4ubuntu4_i386.deb",
+   "size": 12366,
+   "sha256": "8e60f176fe584e2e3ee331b1fe55df905cdbbb00a12cdbacd15e240c3a0530f2"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxfixes-dev",
+   "version": "1:5.0-4ubuntu4",
+   "arch": "i386",
+   "source": "libxfixes",
+   "path": "pool/main/libx/libxfixes/libxfixes-dev_5.0-4ubuntu4_i386.deb",
+   "size": 13390,
+   "sha256": "8b9ab4543e0558e1886cd5f2456ea3e2f562deeb0f68036b75160959b9bf3534"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxdamage1",
+   "version": "1:1.1.3-2build1",
+   "arch": "i386",
+   "source": "libxdamage",
+   "path": "pool/main/libx/libxdamage/libxdamage1_1.1.3-2build1_i386.deb",
+   "size": 7390,
+   "sha256": "f93eb0e14cead5fb6a2374e54cb0d70cfe9138ffa824fcceb5ceb0445cad53c1"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxdamage-dev",
+   "version": "1:1.1.3-2build1",
+   "arch": "i386",
+   "source": "libxdamage",
+   "path": "pool/main/libx/libxdamage/libxdamage-dev_1.1.3-2build1_i386.deb",
+   "size": 5294,
+   "sha256": "a9af5e170371952476013754e2a4df51a5873b0c1c9941fe7a3c39d239091486"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxi6",
+   "version": "2:1.6.0-0ubuntu2",
+   "arch": "i386",
+   "source": "libxi",
+   "path": "pool/main/libx/libxi/libxi6_1.6.0-0ubuntu2_i386.deb",
+   "size": 30760,
+   "sha256": "5ac6d1408283649ef147eca8859711214c7b444bbb0df44f5debcabb6e333b29"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxi-dev",
+   "version": "2:1.6.0-0ubuntu2",
+   "arch": "i386",
+   "source": "libxi",
+   "path": "pool/main/libx/libxi/libxi-dev_1.6.0-0ubuntu2_i386.deb",
+   "size": 200844,
+   "sha256": "6fd9bb32a2d3246e2d66c880d1854a8ed139433d159529f4c1c1a53100f27cb0"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxtst6",
+   "version": "2:1.2.0-4",
+   "arch": "i386",
+   "source": "libxtst",
+   "path": "pool/main/libx/libxtst/libxtst6_1.2.0-4_i386.deb",
+   "size": 14248,
+   "sha256": "316fa5c96a913e6eec9e58b4e0f51689231c10fa5f0dfe1e8dbb8a0d6be1bb97"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxtst-dev",
+   "version": "2:1.2.0-4",
+   "arch": "i386",
+   "source": "libxtst",
+   "path": "pool/main/libx/libxtst/libxtst-dev_1.2.0-4_i386.deb",
+   "size": 63156,
+   "sha256": "7c7f1eefa175fe5d9c485c903698c163077c38ae346c135023bceb802bc9f4b6"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxrender1",
+   "version": "1:0.9.6-2build1",
+   "arch": "i386",
+   "source": "libxrender",
+   "path": "pool/main/libx/libxrender/libxrender1_0.9.6-2build1_i386.deb",
+   "size": 19976,
+   "sha256": "a8f3cea568e1af11cac4aca3d38910f44444bceccf481be78ae7b8b088206632"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxrender-dev",
+   "version": "1:0.9.6-2build1",
+   "arch": "i386",
+   "source": "libxrender",
+   "path": "pool/main/libx/libxrender/libxrender-dev_0.9.6-2build1_i386.deb",
+   "size": 26578,
+   "sha256": "7ef72f510a8f141d1444b8a0b9c0a8b6c0f329d88f25e895d3278a043e1d0a16"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxft2",
+   "version": "2.2.0-3ubuntu2",
+   "arch": "i386",
+   "source": "xft",
+   "path": "pool/main/x/xft/libxft2_2.2.0-3ubuntu2_i386.deb",
+   "size": 42416,
+   "sha256": "f603c660c60aacefd9a7961f4ce5108effda73c9bae735eaa73b1dc3e7cb2fe0"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxft-dev",
+   "version": "2.2.0-3ubuntu2",
+   "arch": "i386",
+   "source": "xft",
+   "path": "pool/main/x/xft/libxft-dev_2.2.0-3ubuntu2_i386.deb",
+   "size": 51698,
+   "sha256": "005b3a42f624cf8be27a27c530f817672cf704716f1353b247afa4c256b99d1a"
+  },
+  {
+   "role": "sysroot",
+   "package": "libfontconfig1",
+   "version": "2.8.0-3ubuntu9",
+   "arch": "i386",
+   "source": "fontconfig",
+   "path": "pool/main/f/fontconfig/libfontconfig1_2.8.0-3ubuntu9_i386.deb",
+   "size": 124970,
+   "sha256": "c1fccbf8d417e8214e1aee3489f8d3ef91147503c083032636301293cfabd55c"
+  },
+  {
+   "role": "sysroot",
+   "package": "libfontconfig1-dev",
+   "version": "2.8.0-3ubuntu9",
+   "arch": "i386",
+   "source": "fontconfig",
+   "path": "pool/main/f/fontconfig/libfontconfig1-dev_2.8.0-3ubuntu9_i386.deb",
+   "size": 652066,
+   "sha256": "03dd92d577c9468044baf367fdd1f6f6b8cbf09a503a7fcb64309b88e00e5227"
+  },
+  {
+   "role": "sysroot",
+   "package": "libfreetype6",
+   "version": "2.4.8-1ubuntu2",
+   "arch": "i386",
+   "source": "freetype",
+   "path": "pool/main/f/freetype/libfreetype6_2.4.8-1ubuntu2_i386.deb",
+   "size": 345258,
+   "sha256": "79bd3370a2bb77c8b11fa95a5adb7ed2f018cdff52256bf787ccd8b00158b22d"
+  },
+  {
+   "role": "sysroot",
+   "package": "libfreetype6-dev",
+   "version": "2.4.8-1ubuntu2",
+   "arch": "i386",
+   "source": "freetype",
+   "path": "pool/main/f/freetype/libfreetype6-dev_2.4.8-1ubuntu2_i386.deb",
+   "size": 778062,
+   "sha256": "1afa571bff09e5406c17797309920a0301be6ab19c50a6518c71dfb1db701c33"
+  },
+  {
+   "role": "sysroot",
+   "package": "libexpat1",
+   "version": "2.0.1-7.2ubuntu1",
+   "arch": "i386",
+   "source": "expat",
+   "path": "pool/main/e/expat/libexpat1_2.0.1-7.2ubuntu1_i386.deb",
+   "size": 130122,
+   "sha256": "93f1c5ca3618ba479ff434548c9650b1b655708b379e227b22c8158f185dd68a"
+  },
+  {
+   "role": "sysroot",
+   "package": "libexpat1-dev",
+   "version": "2.0.1-7.2ubuntu1",
+   "arch": "i386",
+   "source": "expat",
+   "path": "pool/main/e/expat/libexpat1-dev_2.0.1-7.2ubuntu1_i386.deb",
+   "size": 207238,
+   "sha256": "d94441c993a2203981a5ef09af972d51ef91fd22c6bade06632e1dfbf7a8fc35"
+  },
+  {
+   "role": "sysroot",
+   "package": "libgl1-mesa-glx",
+   "version": "8.0.2-0ubuntu3",
+   "arch": "i386",
+   "source": "mesa",
+   "path": "pool/main/m/mesa/libgl1-mesa-glx_8.0.2-0ubuntu3_i386.deb",
+   "size": 103330,
+   "sha256": "780a67e302d8c3c1806bb8b61e47e804925e65593674855cfd2f40da75abdb3b"
+  },
+  {
+   "role": "sysroot",
+   "package": "libgl1-mesa-dev",
+   "version": "8.0.2-0ubuntu3",
+   "arch": "i386",
+   "source": "mesa",
+   "path": "pool/main/m/mesa/libgl1-mesa-dev_8.0.2-0ubuntu3_i386.deb",
+   "size": 4984,
+   "sha256": "51ffb32fdcb9aeaec9d8a931b9461224dc7b93fb4fb57aae1291a0cf616b4b6b"
+  },
+  {
+   "role": "sysroot",
+   "package": "mesa-common-dev",
+   "version": "8.0.2-0ubuntu3",
+   "arch": "i386",
+   "source": "mesa",
+   "path": "pool/main/m/mesa/mesa-common-dev_8.0.2-0ubuntu3_i386.deb",
+   "size": 242548,
+   "sha256": "497894844c5001e623dbb17244f4ee8dc36dc8682f3e8612fabb9b61df3dca41"
+  },
+  {
+   "role": "sysroot",
+   "package": "libglapi-mesa",
+   "version": "8.0.2-0ubuntu3",
+   "arch": "i386",
+   "source": "mesa",
+   "path": "pool/main/m/mesa/libglapi-mesa_8.0.2-0ubuntu3_i386.deb",
+   "size": 21130,
+   "sha256": "d71518d6da8b6c842dd8fbf1b9002f682a037c25535ca322ed23e88a12756bb0"
+  },
+  {
+   "role": "sysroot",
+   "package": "libegl1-mesa",
+   "version": "8.0.2-0ubuntu3",
+   "arch": "i386",
+   "source": "mesa",
+   "path": "pool/main/m/mesa/libegl1-mesa_8.0.2-0ubuntu3_i386.deb",
+   "size": 50572,
+   "sha256": "44eaa067a64c5369e012c33fd5cf4283ea4240973460c3d1bb5f9acc5bddb38f"
+  },
+  {
+   "role": "sysroot",
+   "package": "libegl1-mesa-dev",
+   "version": "8.0.2-0ubuntu3",
+   "arch": "i386",
+   "source": "mesa",
+   "path": "pool/main/m/mesa/libegl1-mesa-dev_8.0.2-0ubuntu3_i386.deb",
+   "size": 14682,
+   "sha256": "25a0d2d7815233e1c51e54ab7cd7028d6768a58d323533f70adb2da0a5145022"
+  },
+  {
+   "role": "sysroot",
+   "package": "libgles2-mesa",
+   "version": "8.0.2-0ubuntu3",
+   "arch": "i386",
+   "source": "mesa",
+   "path": "pool/main/m/mesa/libgles2-mesa_8.0.2-0ubuntu3_i386.deb",
+   "size": 10018,
+   "sha256": "90a6352311bf1f9b7b2db9665a755c0c15434f286fcf05cc31672be9e4b1b9fa"
+  },
+  {
+   "role": "sysroot",
+   "package": "libgles2-mesa-dev",
+   "version": "8.0.2-0ubuntu3",
+   "arch": "i386",
+   "source": "mesa",
+   "path": "pool/main/m/mesa/libgles2-mesa-dev_8.0.2-0ubuntu3_i386.deb",
+   "size": 15368,
+   "sha256": "38838408321412845a8537efa650b3d5c4359dc05845868795e63b9a523c4a37"
+  },
+  {
+   "role": "sysroot",
+   "package": "libgbm1",
+   "version": "8.0.2-0ubuntu3",
+   "arch": "i386",
+   "source": "mesa",
+   "path": "pool/main/m/mesa/libgbm1_8.0.2-0ubuntu3_i386.deb",
+   "size": 1075988,
+   "sha256": "f078593d58f708c291adbdf7ae5131fd23a2b7f2690228498e3151db6fd8fd0b"
+  },
+  {
+   "role": "sysroot",
+   "package": "libudev0",
+   "version": "175-0ubuntu9",
+   "arch": "i386",
+   "source": "udev",
+   "path": "pool/main/u/udev/libudev0_175-0ubuntu9_i386.deb",
+   "size": 33830,
+   "sha256": "03015ec0c5acdddcb27a61e4c46334a6906f07daf2384b559742ea6075046792"
+  },
+  {
+   "role": "sysroot",
+   "package": "libdrm2",
+   "version": "2.4.32-1ubuntu1",
+   "arch": "i386",
+   "source": "libdrm",
+   "path": "pool/main/libd/libdrm/libdrm2_2.4.32-1ubuntu1_i386.deb",
+   "size": 26908,
+   "sha256": "f4b00f27936332ba2be6294906bdceb28a2749f207f2d4c4237009b447e1225e"
+  },
+  {
+   "role": "sysroot",
+   "package": "libdrm-dev",
+   "version": "2.4.32-1ubuntu1",
+   "arch": "i386",
+   "source": "libdrm",
+   "path": "pool/main/libd/libdrm/libdrm-dev_2.4.32-1ubuntu1_i386.deb",
+   "size": 178126,
+   "sha256": "e6e2c90618e691fa7cf64055c22a4dd9cd6f11229414204b0fb1f9d73a65b378"
+  },
+  {
+   "role": "sysroot",
+   "package": "libx11-xcb1",
+   "version": "2:1.4.99.1-0ubuntu2",
+   "arch": "i386",
+   "source": "libx11",
+   "path": "pool/main/libx/libx11/libx11-xcb1_1.4.99.1-0ubuntu2_i386.deb",
+   "size": 10256,
+   "sha256": "06b44e6b2d3a0d7b10cd9279cf58684346ef6bee92c3e28dc7f6cf368166c360"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxcb-glx0",
+   "version": "1.8.1-1",
+   "arch": "i386",
+   "source": "libxcb",
+   "path": "pool/main/libx/libxcb/libxcb-glx0_1.8.1-1_i386.deb",
+   "size": 28304,
+   "sha256": "27873aad1ba2173ebb258c626bde32f52407a4f15b756bcebade7b1e73f421e3"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxcb-dri2-0",
+   "version": "1.8.1-1",
+   "arch": "i386",
+   "source": "libxcb",
+   "path": "pool/main/libx/libxcb/libxcb-dri2-0_1.8.1-1_i386.deb",
+   "size": 7906,
+   "sha256": "09d8e31a420b9b0a6b4313895938f9530ecfee29d377b2d4c6bae6dd45550932"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxcb-xfixes0",
+   "version": "1.8.1-1",
+   "arch": "i386",
+   "source": "libxcb",
+   "path": "pool/main/libx/libxcb/libxcb-xfixes0_1.8.1-1_i386.deb",
+   "size": 10202,
+   "sha256": "0fc90cb871ab862cfd047379b8924b73c6a3e6f4d3616c2dff43d85292bb4a00"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxxf86vm1",
+   "version": "1:1.1.1-2build1",
+   "arch": "i386",
+   "source": "libxxf86vm",
+   "path": "pool/main/libx/libxxf86vm/libxxf86vm1_1.1.1-2build1_i386.deb",
+   "size": 11856,
+   "sha256": "277a0d7ac84f5198f2de65027a8095da4a9b40f2fe993ec2503cf028fecc9dba"
+  },
+  {
+   "role": "sysroot",
+   "package": "libwayland0",
+   "version": "0.85.0-1ubuntu2",
+   "arch": "i386",
+   "source": "wayland",
+   "path": "pool/main/w/wayland/libwayland0_0.85.0-1ubuntu2_i386.deb",
+   "size": 37072,
+   "sha256": "e34e8a97c184aee5355f5d28131e6b522a6fd2df045a244dc85b7379de0b2492"
+  },
+  {
+   "role": "sysroot",
+   "package": "libasound2",
+   "version": "1.0.25-1ubuntu10",
+   "arch": "i386",
+   "source": "alsa-lib",
+   "path": "pool/main/a/alsa-lib/libasound2_1.0.25-1ubuntu10_i386.deb",
+   "size": 430202,
+   "sha256": "8e0f4c4deaffebf7c2c3ff28367e19a2ffce032af2adace49bb80d325e2e5327"
+  },
+  {
+   "role": "sysroot",
+   "package": "libasound2-dev",
+   "version": "1.0.25-1ubuntu10",
+   "arch": "i386",
+   "source": "alsa-lib",
+   "path": "pool/main/a/alsa-lib/libasound2-dev_1.0.25-1ubuntu10_i386.deb",
+   "size": 70128,
+   "sha256": "3d42dcc38966e8c04510e3f6d1dab1c08ff1b76213119d1e174687d02e4f5c20"
+  },
+  {
+   "role": "sysroot",
+   "package": "libusb-1.0-0",
+   "version": "2:1.0.9~rc3-2ubuntu1",
+   "arch": "i386",
+   "source": "libusb-1.0",
+   "path": "pool/main/libu/libusb-1.0/libusb-1.0-0_1.0.9~rc3-2ubuntu1_i386.deb",
+   "size": 31396,
+   "sha256": "0a330b48569d44e7989d9da446ef6fb27fbaf67172d576ade8188e8c685d1cfa"
+  },
+  {
+   "role": "sysroot",
+   "package": "libusb-1.0-0-dev",
+   "version": "2:1.0.9~rc3-2ubuntu1",
+   "arch": "i386",
+   "source": "libusb-1.0",
+   "path": "pool/main/libu/libusb-1.0/libusb-1.0-0-dev_1.0.9~rc3-2ubuntu1_i386.deb",
+   "size": 156200,
+   "sha256": "b191871d28bd7d20ab2e3acacb93d553f61adc08c44bda4bdf1d8de3bcec5c59"
+  },
+  {
+   "role": "sysroot",
+   "package": "libdbus-1-3",
+   "version": "1.4.18-1ubuntu1",
+   "arch": "i386",
+   "source": "dbus",
+   "path": "pool/main/d/dbus/libdbus-1-3_1.4.18-1ubuntu1_i386.deb",
+   "size": 147642,
+   "sha256": "49f3b0e7e39025ebcb14c3f76d9d4dc9171a63d499d1e8cf78ee8f3c33807758"
+  },
+  {
+   "role": "sysroot",
+   "package": "libdbus-1-dev",
+   "version": "1.4.18-1ubuntu1",
+   "arch": "i386",
+   "source": "dbus",
+   "path": "pool/main/d/dbus/libdbus-1-dev_1.4.18-1ubuntu1_i386.deb",
+   "size": 211048,
+   "sha256": "379b6deb8f7940be22e36d7715a7b8b2b2426e73a39e915dcda333fbc0feb9dd"
+  },
+  {
+   "role": "sysroot",
+   "package": "libglib2.0-0",
+   "version": "2.32.1-0ubuntu2",
+   "arch": "i386",
+   "source": "glib2.0",
+   "path": "pool/main/g/glib2.0/libglib2.0-0_2.32.1-0ubuntu2_i386.deb",
+   "size": 1188858,
+   "sha256": "54b66dabfccdc31adcae0d75e86dcb16975974326753de7ec6bfad4247269e55"
+  },
+  {
+   "role": "sysroot",
+   "package": "libglib2.0-dev",
+   "version": "2.32.1-0ubuntu2",
+   "arch": "i386",
+   "source": "glib2.0",
+   "path": "pool/main/g/glib2.0/libglib2.0-dev_2.32.1-0ubuntu2_i386.deb",
+   "size": 1694414,
+   "sha256": "9240c0ccdc2d853a83386ab8bb20f1f99ee7bc3ac9efd90599e83b0641eb9f41"
+  },
+  {
+   "role": "sysroot",
+   "package": "libpcre3",
+   "version": "8.12-4",
+   "arch": "i386",
+   "source": "pcre3",
+   "path": "pool/main/p/pcre3/libpcre3_8.12-4_i386.deb",
+   "size": 147616,
+   "sha256": "32b1af63e3b918cbcdf35682cc2704b7de9be5b8d192d44b9f892ed995a4b1dd"
+  },
+  {
+   "role": "sysroot",
+   "package": "libffi6",
+   "version": "3.0.11~rc1-5",
+   "arch": "i386",
+   "source": "libffi",
+   "path": "pool/main/libf/libffi/libffi6_3.0.11~rc1-5_i386.deb",
+   "size": 16378,
+   "sha256": "f26391b05b3321d669d02dfc33b37c02368964d2f121135d9f67489c49a43f49"
+  },
+  {
+   "role": "sysroot",
+   "package": "libselinux1",
+   "version": "2.1.0-4.1ubuntu1",
+   "arch": "i386",
+   "source": "libselinux",
+   "path": "pool/main/libs/libselinux/libselinux1_2.1.0-4.1ubuntu1_i386.deb",
+   "size": 62138,
+   "sha256": "c56bab673bca89dfe9e09af00fdf080728b31ff08606e46a451857dbd773efeb"
+  },
+  {
+   "role": "sysroot",
+   "package": "libxml2",
+   "version": "2.7.8.dfsg-5.1ubuntu4",
+   "arch": "i386",
+   "source": "libxml2",
+   "path": "pool/main/libx/libxml2/libxml2_2.7.8.dfsg-5.1ubuntu4_i386.deb",
+   "size": 661700,
+   "sha256": "9b0fb0171b4ce232e8c8dcdeecc7c9d68b2443dc65f26d798f5489637594c9da"
+  },
+  {
+   "role": "sysroot",
+   "package": "libgstreamer0.10-0",
+   "version": "0.10.36-1ubuntu1",
+   "arch": "i386",
+   "source": "gstreamer0.10",
+   "path": "pool/main/g/gstreamer0.10/libgstreamer0.10-0_0.10.36-1ubuntu1_i386.deb",
+   "size": 791218,
+   "sha256": "b4ad5b2dd7022a1fc01a9b2dd3d72d0bb29a5d14191b5e0cdcee0b5646c21ff3"
+  },
+  {
+   "role": "sysroot",
+   "package": "libgstreamer0.10-dev",
+   "version": "0.10.36-1ubuntu1",
+   "arch": "i386",
+   "source": "gstreamer0.10",
+   "path": "pool/main/g/gstreamer0.10/libgstreamer0.10-dev_0.10.36-1ubuntu1_i386.deb",
+   "size": 1137998,
+   "sha256": "e5694dee4507cf3f9794e04f6996fa4add08b43447f149df9f9bb9b90d6e6ef4"
+  },
+  {
+   "role": "sysroot",
+   "package": "libgstreamer-plugins-base0.10-0",
+   "version": "0.10.36-1",
+   "arch": "i386",
+   "source": "gst-plugins-base0.10",
+   "path": "pool/main/g/gst-plugins-base0.10/libgstreamer-plugins-base0.10-0_0.10.36-1_i386.deb",
+   "size": 542960,
+   "sha256": "9f5ffc32e5fcb9ff59560bf1288544ecb859af793d33a89ae159835116b3dc12"
+  },
+  {
+   "role": "sysroot",
+   "package": "libgstreamer-plugins-base0.10-dev",
+   "version": "0.10.36-1",
+   "arch": "i386",
+   "source": "gst-plugins-base0.10",
+   "path": "pool/main/g/gst-plugins-base0.10/libgstreamer-plugins-base0.10-dev_0.10.36-1_i386.deb",
+   "size": 221610,
+   "sha256": "61c599703ce234c8f411767ee9a3d6ee9ec3b3b8a2daadc6ed680a5ebd590e87"
+  },
+  {
+   "role": "sysroot",
+   "package": "liborc-0.4-0",
+   "version": "1:0.4.16-1ubuntu2",
+   "arch": "i386",
+   "source": "orc",
+   "path": "pool/main/o/orc/liborc-0.4-0_0.4.16-1ubuntu2_i386.deb",
+   "size": 186378,
+   "sha256": "b7b728f345173b4fd48f74973467a9f1e5ab4efaaa69f7d173da401e97055a6b"
+  }
+ ]
+}

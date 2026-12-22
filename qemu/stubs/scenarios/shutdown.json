@@ -1,0 +1,58 @@
+{
+ "name": "shutdown",
+ "summary": "Engine running, then ignition off, ACC off and the MICOM sleep request (ends in the guest's pre-power-off state)",
+ "label": "SIMULATED (inferred)",
+ "origin": "Command numbers, framing and reply lengths were learned by studying the factory software and by watching its requests in the emulator. The events and their order are our reading of how it reacts; they were not measured in a vehicle.",
+ "events": [
+  {
+   "at": 1,
+   "cmd": "8390",
+   "payload": "0001",
+   "what": "ACC on",
+   "after": "0191"
+  },
+  {
+   "at": 3,
+   "cmd": "8390",
+   "payload": "0901",
+   "what": "ignition on",
+   "after": "0191"
+  },
+  {
+   "at": 11,
+   "cmd": "8390",
+   "payload": "0001",
+   "what": "ACC on (re-assert)",
+   "after": "0191"
+  },
+  {
+   "at": 13,
+   "cmd": "8390",
+   "payload": "0901",
+   "what": "ignition on (re-assert)",
+   "after": "0191"
+  },
+  {
+   "at": 30,
+   "cmd": "8390",
+   "payload": "0900",
+   "what": "ignition off",
+   "after": "0191"
+  },
+  {
+   "at": 32,
+   "cmd": "8390",
+   "payload": "0000",
+   "what": "ACC off",
+   "after": "0191"
+  },
+  {
+   "at": 40,
+   "cmd": "8394",
+   "payload": "01",
+   "what": "MICOM sleep request",
+   "after": "0191"
+  }
+ ],
+ "rules": []
+}

@@ -1,0 +1,211 @@
+{
+ "name": "usa-sop-10.031",
+ "status": "tested",
+ "description": "2015 Genesis DH Premium 9.2-inch, USA DH.USA.SOP.10.031, factory kernel 2.6.37",
+ "inputs": {
+  "boot": {
+   "path": "usa-sop-10.031/boot.raw",
+   "sha256": "e17c49f259f9b997558c5b21684a3368eb3b644a5e3295e9695c622cf49eba4a",
+   "note": "the /boot partition (ext3), 213852160 bytes"
+  },
+  "rootfs": {
+   "path": "usa-sop-10.031/rootfs.raw",
+   "sha256": "c46e3b4c0e9bd122292e8128fb20ddb5ff7e9de0c3ffc99275fcab87cfa7ee6d",
+   "note": "the read-only root partition (ext4), 3224305664 bytes; /etc/version.txt lists DH.USA.SOP.10.031"
+  },
+  "kernel": {
+   "path": "usa-sop-10.031/vmlinuz",
+   "sha256": "b54722fbb64040f416e4c532630e6bf8219963d24089eaa25eaf838041786e71",
+   "note": "the kernel file the boot partition starts by default"
+  }
+ },
+ "factory_cmdline": "ro root=/dev/sda2 rootfstype=ext4 quiet vga=current micom.ts_height=1440 lpj=1299997 rootflags=data=journal",
+ "partitions": [
+  {
+   "number": 1,
+   "type": "83",
+   "image": "boot"
+  },
+  {
+   "number": 2,
+   "type": "83",
+   "image": "rootfs"
+  },
+  {
+   "number": 3,
+   "type": "82",
+   "fs": "swap",
+   "mib": 256
+  },
+  {
+   "number": 5,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 16,
+   "label": "sda5"
+  },
+  {
+   "number": 6,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 16,
+   "label": "sda6"
+  },
+  {
+   "number": 7,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 1536,
+   "label": "rw_data"
+  },
+  {
+   "number": 8,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 1024,
+   "label": "log_data"
+  },
+  {
+   "number": 9,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 64,
+   "label": "backup"
+  },
+  {
+   "number": 10,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 768,
+   "label": "usr_data"
+  },
+  {
+   "number": 11,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 32,
+   "label": "vr"
+  },
+  {
+   "number": 12,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 32,
+   "label": "gracenote"
+  },
+  {
+   "number": 13,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 256,
+   "label": "common_data"
+  }
+ ],
+ "partition_note": "partitions 1 and 2 are your images; the others are made empty, at a workable size",
+ "rw_seed_partition": 7,
+ "rw_seed": [
+  {
+   "path": "/home",
+   "mode": "0755"
+  },
+  {
+   "path": "/home/meego",
+   "mode": "0755",
+   "uid": 500,
+   "gid": 500
+  },
+  {
+   "path": "/media",
+   "mode": "0755"
+  },
+  {
+   "path": "/mnt",
+   "mode": "0755"
+  },
+  {
+   "path": "/opt",
+   "mode": "0755"
+  },
+  {
+   "path": "/root",
+   "mode": "0700"
+  },
+  {
+   "path": "/srv",
+   "mode": "0755"
+  },
+  {
+   "path": "/tmp",
+   "mode": "1777"
+  },
+  {
+   "path": "/var",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/lock",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/run",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/log",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/lib",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/lib/dbus",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/cache",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/cache/fontconfig",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/spool",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/tmp",
+   "mode": "1777"
+  },
+  {
+   "path": "/data",
+   "mode": "0755"
+  },
+  {
+   "path": "/data/app_settings",
+   "mode": "0755",
+   "uid": 500,
+   "gid": 500
+  },
+  {
+   "path": "/data/uish",
+   "mode": "0755",
+   "uid": 500,
+   "gid": 500
+  },
+  {
+   "path": "/data/debug",
+   "mode": "0755"
+  },
+  {
+   "path": "/data/app_settings/localtime",
+   "symlink": "/usr/share/zoneinfo/America/New_York"
+  }
+ ],
+ "rw_seed_note": "the directories the factory system expects on its writable partition at first boot",
+ "micom_params": {
+  "country": 1
+ },
+ "micom_params_note": "kernel module options the vehicle controller would supply; country 1 = North America"
+}

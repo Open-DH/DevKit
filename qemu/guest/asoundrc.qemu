@@ -1,0 +1,43 @@
+# QEMU virtual head unit only, installed as /home/meego/.asoundrc. On the head unit an
+# app's shared dmix sits on hw:0,1 (Cirrus Digital); QEMU's HDA codec has no digital
+# device, so here it sits on hw:0,0. SIMULATED: the amplifier and controller routing
+# are not modelled.
+
+pcm.carplay_dmix {
+    type dmix
+    ipc_key 4096
+    slave {
+        pcm "hw:0,0"
+        rate 48000
+        channels 2
+        period_time 10000
+        buffer_time 200000
+    }
+    bindings {
+        0 0
+        1 1
+    }
+}
+
+ctl.carplay_dmix {
+    type hw
+    card 0
+}
+
+# what the CarPlay frontend plays media audio to
+pcm.carplay {
+    type plug
+    slave.pcm "carplay_dmix"
+}
+
+# silent capture source, used when we only need the router to run so the
+# amplifier switches to the iPod/CarPlay source
+pcm.silence {
+    type null
+}
+
+# the factory router's alsasink resolves "DEFAULT" through this file
+pcm.!default {
+    type plug
+    slave.pcm "carplay_dmix"
+}

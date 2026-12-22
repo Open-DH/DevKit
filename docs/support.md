@@ -1,0 +1,49 @@
+# What works and what does not
+
+## Tested
+
+| | Tested | Untested |
+|---|---|---|
+| Head unit software | `DH.USA.SOP.10.031` (North America, 9.2-inch) | every other region and version; the 8-inch unit is a different product and is not supported |
+| Computer | x86-64 with KVM | no KVM; ARM |
+| System | Fedora 44, QEMU 10.2.2, Python 3.14 | everything else |
+| Languages | C | C++ is not available |
+
+## Real, simulated and absent
+
+| Part | In the emulator |
+|---|---|
+| Kernel, window manager, factory interface and its libraries | the real programs from your images |
+| Touch, knob, buttons | real drivers' names and codes, fed from your mouse, keyboard or commands |
+| Vehicle controller | **simulated**: replies that let the system start, and scenarios for ignition, reverse, driving and shutdown. The values are inferred, not measured |
+| OpenGL ES | **simulated** by a slow software renderer, only when asked for |
+| Sound | **simulated** card: silent, to your speakers, or to a file. A recording can stand in for the microphone. The host's microphone is used only with `--audio host-mic` |
+| Phone-projection adapter | **simulated**, only when asked for: a scripted CPC200-CCPA with a test picture, tones and touch. Video is decoded in software |
+| Network, Bluetooth, radio, navigation data, amplifier, camera, other USB devices, disc drive | absent |
+
+The factory interface shows errors or empty screens for the parts that are absent. That is
+expected.
+
+## What a passing test does not tell you
+
+A test run here shows how a program behaves in the factory's software environment. It cannot
+certify:
+
+- speed, smoothness or correctness on the real graphics chip, or video overlays;
+- sound through the vehicle's amplifier, or the microphone;
+- the reverse camera (the tests use a stand-in window with the same name);
+- live CarPlay or any other phone connection: the simulated phone is a script, not a phone;
+- timing of the vehicle's controller, start-up time, heat or long-term stability;
+- that a program is safe or compatible with any vehicle.
+
+## Not included
+
+Tools that connect to or install on a vehicle, a phone-projection app, media apps, games, a launcher and
+an installer.
+
+## Changes to your images
+
+None. The DevKit makes a disk from copies and changes the copy so that the system can start in
+QEMU: a serial console, a generic display driver, names for the serial ports, an input helper, a
+start-up order fix, and a helper that receives files. `emulator prepare --compat list` lists them;
+the code is in `qemu/prepare.py` and `qemu/guest/`.

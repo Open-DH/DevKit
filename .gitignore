@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+out/
+build/
+# never commit firmware or anything made from it
+*.raw
+*.img
+*.qcow2
+*.iso
+vmlinuz*
+*.tar.gz
+*.ppm

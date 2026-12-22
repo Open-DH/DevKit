@@ -1,0 +1,8 @@
+{
+ "name": "baseline",
+ "summary": "The default rules only: boot power Normal Power On, no car-interface events",
+ "label": "SIMULATED",
+ "origin": "Command numbers, framing and reply lengths were learned by studying the factory software and by watching its requests in the emulator.",
+ "events": [],
+ "rules": []
+}

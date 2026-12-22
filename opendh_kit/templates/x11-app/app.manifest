@@ -1,0 +1,18 @@
+# @NAME@ - OpenDH app manifest v2.
+# Installed as /home/meego/opendh/apps/@ID@/app.manifest beside the binary. An OpenDH
+# launcher lists it; it stays off the factory HOME screen unless you set home=1.
+manifest=2
+kit=@KITMM@
+id=@ID@
+name=@NAME@
+sub=OpenDH app
+icon=grid
+order=60
+exec=/home/meego/opendh/apps/@ID@/@ID@
+args=
+input=keys
+optional=1
+home=0
+video=0
+leaves=back
+conformance=@ID@

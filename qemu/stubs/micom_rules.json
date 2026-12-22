@@ -1,0 +1,68 @@
+{
+ "note": "SIMULATED vehicle-controller replies, in hex. Command numbers, framing and reply lengths were learned by studying the factory software and by watching its requests in the emulator. Only requests seen in a tested boot are answered. Bytes without a stated meaning are placeholders.",
+ "rules": [
+  {
+   "on": "0110",
+   "reply": [
+    [
+     "8110",
+     "echo"
+    ]
+   ],
+   "what": "audio channel request (channel, mute)",
+   "meaning": "the reply repeats the request"
+  },
+  {
+   "on": "0201",
+   "reply": [
+    [
+     "8201",
+     "00010000"
+    ]
+   ],
+   "what": "power state request",
+   "meaning": "byte 1 is the power state (0 off, 1 on, 0x10 standby off, 0x11 standby on)"
+  },
+  {
+   "on": "0204",
+   "reply": [
+    [
+     "8204",
+     "000100000000000000"
+    ]
+   ],
+   "what": "vehicle variant request",
+   "meaning": "byte 1 is the country (1 = North America)"
+  },
+  {
+   "on": "0202",
+   "reply": [
+    [
+     "8202",
+     "000000"
+    ]
+   ],
+   "what": "equipment request",
+   "meaning": "byte 1 bit 3 is rear-seat entertainment"
+  },
+  {
+   "on": "0293",
+   "reply": [
+    [
+     "8293",
+     "02"
+    ]
+   ],
+   "what": "language request",
+   "meaning": "the value selects English"
+  }
+ ],
+ "defaults_note": "answered with this many zero bytes",
+ "defaults": [
+  {
+   "on": "0203",
+   "reply": "8203",
+   "len": 16
+  }
+ ]
+}
