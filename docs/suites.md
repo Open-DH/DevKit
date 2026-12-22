@@ -53,10 +53,12 @@ USB 2.0 device; behind it are a scripted adapter and phone that send a moving te
 tone, and record what the app sends. **It is not a phone.** A pass says nothing about a real phone,
 authentication, wireless links or the real adapter's timing.
 
-It needs two more packages, and `doctor` says whether they are there:
+It needs QEMU's USB redirection and an `ffmpeg` that encodes H.264. `doctor` says whether they are
+there:
 
 ```sh
-sudo dnf install qemu-device-usb-redirect ffmpeg-free openh264
+sudo apt install ffmpeg                                             # Ubuntu, Debian, WSL
+sudo dnf install qemu-device-usb-redirect ffmpeg-free openh264      # Fedora
 ```
 
 | `ctx.adapter` | `genesisctl emulator adapter` | |

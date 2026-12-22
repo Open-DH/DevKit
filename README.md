@@ -6,7 +6,7 @@
 # OpenDH DevKit (developer preview)
 
 Build native apps for the 9.2-inch touch head unit of the 2015-2016 Hyundai Genesis (DH) and
-test them on your Linux computer, in an emulator that boots the original factory system.
+test them on your computer, in an emulator that boots the original factory system.
 
 - **An emulator.** QEMU runs the factory kernel and user interface from *your own* firmware
   images. The vehicle side (buttons, knob, power states) is simulated.
@@ -24,10 +24,12 @@ nothing here connects to a vehicle or installs anything on one.
 
 ## Start without firmware
 
-On Fedora:
+The DevKit runs on Linux. On Windows it runs in WSL 2, on a Mac in a Linux virtual machine:
+[set up your computer](docs/getting-started.md#1-set-up-your-computer) has the steps for each. On Ubuntu
+24.04 or newer, and in WSL:
 
 ```sh
-sudo dnf install python3 make gcc qemu-system-x86-core qemu-img qemu-ui-gtk util-linux e2fsprogs
+sudo apt install git python3 make gcc libc6-dev qemu-system-x86 qemu-system-gui qemu-utils fdisk e2fsprogs
 ./genesisctl doctor                 # what is ready, what is missing, how to fix it
 python3 tests/run.py                # host tests, about 20 seconds
 ./genesisctl sdk setup              # the compiler: 42 MB download, 115 MB installed
@@ -53,7 +55,7 @@ Edit `opendh_apps/hello/src/main.c` and repeat `emulator run hello`: the guest k
 
 | | |
 |---|---|
-| [Getting started](docs/getting-started.md) | both paths above, step by step |
+| [Getting started](docs/getting-started.md) | Ubuntu, Debian, Fedora, Windows and Mac, then both paths above, step by step |
 | [Firmware images](docs/firmware.md) | which files you need, how they are checked, other regions |
 | [Your first app](docs/first-app.md) | change the sample, make your own, test it |
 | [Emulator](docs/emulator.md) | every command, keys, scenarios, snapshots, reset |

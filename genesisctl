@@ -3,6 +3,9 @@
 import os
 import sys
 
+if not sys.platform.startswith("linux"):
+    sys.exit("genesisctl runs on Linux. On Windows use WSL 2, on a Mac a Linux virtual machine: "
+             "docs/getting-started.md")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from devkit.standalone import main  # noqa: E402

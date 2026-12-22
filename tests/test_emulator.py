@@ -326,7 +326,7 @@ class SoftGlesTest(unittest.TestCase):
     def fix(self, src):
         cc = shutil.which("cc") or shutil.which("gcc")
         if not cc:
-            self.skipTest("needs a C compiler on this computer: sudo dnf install gcc")
+            self.skipTest("needs a C compiler on this computer: install gcc")
         d = tempfile.mkdtemp(prefix="emu-gles-")
         with open(os.path.join(d, "t.c"), "w") as f:
             f.write(FIX_HARNESS)
@@ -656,7 +656,7 @@ class ResultsTest(unittest.TestCase):
 class SnapshotMetaTest(unittest.TestCase):
     def test_metadata_for_a_tag_the_overlay_lost_is_dropped(self):
         if not shutil.which("qemu-img"):
-            self.skipTest("needs qemu-img: sudo dnf install qemu-img")
+            self.skipTest("needs qemu-img (genesisctl doctor names its package)")
         eng = emulator.Engine()
         sdir = tempfile.mkdtemp(prefix="emu-snap-")
         ov = os.path.join(sdir, "run.qcow2")

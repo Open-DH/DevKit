@@ -18,16 +18,19 @@ from .paths import KIT, QEMU_DIR, ROOT
 
 PROFILES = os.path.join(QEMU_DIR, "profiles")
 DEFAULT_PROFILE = "usa-sop-10.031"
-#: program -> (Fedora package, what needs it, needed without firmware)
+#: (program, what needs it, needed without firmware, its package per family of INSTALL)
 TOOLS = [
-    ("make", "make", "building apps", True),
-    ("qemu-system-i386", "qemu-system-x86-core", "the emulator", False),
-    ("qemu-img", "qemu-img", "the guest disk and snapshots", False),
-    ("sfdisk", "util-linux", "the guest disk", False),
-    ("mkswap", "util-linux", "the guest disk", False),
-    ("mkfs.ext4", "e2fsprogs", "the guest disk", False),
-    ("debugfs", "e2fsprogs", "the guest disk", False),
+    ("make", "building apps", True, {"debian": "make", "fedora": "make"}),
+    ("qemu-system-i386", "the emulator", False, {"debian": "qemu-system-x86", "fedora": "qemu-system-x86-core"}),
+    ("qemu-img", "the guest disk and snapshots", False, {"debian": "qemu-utils", "fedora": "qemu-img"}),
+    ("sfdisk", "the guest disk", False, {"debian": "fdisk", "fedora": "util-linux"}),
+    ("mkswap", "the guest disk", False, {"debian": "util-linux", "fedora": "util-linux"}),
+    ("mkfs.ext4", "the guest disk", False, {"debian": "e2fsprogs", "fedora": "e2fsprogs"}),
+    ("debugfs", "the guest disk", False, {"debian": "e2fsprogs", "fedora": "e2fsprogs"}),
 ]
+PHONE = {"debian": "qemu-system-x86 ffmpeg", "fedora": "qemu-device-usb-redirect ffmpeg-free openh264"}
+INSTALL = {"debian": "sudo apt install", "fedora": "sudo dnf install"}
+X86_LOADER = "/lib64/ld-linux-x86-64.so.2"
 FREE_GB = 12
 
 
@@ -41,6 +44,36 @@ def _version(tool):
         return None
     m = re.search(r"\d+\.\d+(?:\.\d+)?", r.stdout)
     return m.group(0) if m else None
+
+
+def distro_family(path="/etc/os-release"):
+    """"debian" (Ubuntu too), "fedora", or None: whose package names to show."""
+    try:
+        with open(path) as f:
+            text = f.read()
+    except OSError:
+        return None
+    words = " ".join(re.findall(r'^ID(?:_LIKE)?="?([^"\n]*)', text, re.M)).split()
+    return next((w for w in words if w in INSTALL), None)
+
+
+def install_hint(packages, family):
+    """The command for this system, or the package names elsewhere."""
+    if family:
+        return "%s %s" % (INSTALL[family], packages[family])
+    return "install the package that has it (Debian and Ubuntu call it %s, Fedora %s)" % (
+        packages["debian"], packages["fedora"])
+
+
+def runs_x86_64():
+    """Can this computer start x86-64 programs, by itself or through an installed emulation?"""
+    if os.uname().machine == "x86_64":
+        return True
+    try:
+        return subprocess.run([X86_LOADER, "--version"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                              timeout=20).returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
 
 
 def _mem_available_gb():
@@ -73,24 +106,26 @@ def checks(profile, asset_root, state_dir=None):
 
     def add(name, state, detail, fix="", group="emulator"):
         out.append({"name": name, "state": state, "detail": detail, "fix": fix, "for": group})
+    family = distro_family()
     v = sys.version_info
     add("python", "ok" if v >= (3, 9) else "missing", "%d.%d.%d" % v[:3], "Python 3.9 or newer", "host")
-    for tool, package, why, host in TOOLS:
+    for tool, why, host, packages in TOOLS:
         path = shutil.which(tool)
         detail = (_version(tool) or "found") if path else "not found; %s needs it" % why
-        add(tool, "ok" if path else "missing", detail, "sudo dnf install %s" % package, "sdk" if host else "emulator")
-    x86 = os.uname().machine == "x86_64"
-    add("computer", "ok" if x86 else "missing", os.uname().machine,
-        "the SDK's compiler and the emulator's speed need an x86-64 computer", "sdk")
-    kvm = os.access("/dev/kvm", os.R_OK | os.W_OK)
-    add("kvm", "ok" if kvm else "warn", "usable" if kvm else "not usable; the guest would run in slow software emulation",
-        "enable virtualization in the firmware setup and give yourself access to /dev/kvm")
+        add(tool, "ok" if path else "missing", detail, install_hint(packages, family), "sdk" if host else "emulator")
+    machine = os.uname().machine
+    add("computer", "ok" if runs_x86_64() else "missing", machine,
+        "the compiler is an x86-64 program: install x86-64 emulation (docs/getting-started.md, Apple silicon)", "sdk")
+    kvm = emulator._load("run").kvm_usable()
+    add("kvm", "ok" if kvm else "warn", "usable" if kvm else "not usable; the guest runs in slower software emulation",
+        "enable virtualization and join the kvm group (docs/getting-started.md)" if machine == "x86_64" else
+        "KVM speeds up this guest on x86-64 computers only; give the start more time: --wait 1800")
     mem = _mem_available_gb()
     add("memory", "ok" if mem is None or mem >= 2.5 else "warn", "%s GB available" % mem,
         "the guest takes 2 GB: close something, or start with --memory 1024")
     lacks = phone_simulator_lacks()
     add("phone simulator", "warn" if lacks else "ok", "optional; lacks " + " and ".join(lacks) if lacks else "ready",
-        "sudo dnf install qemu-device-usb-redirect ffmpeg-free openh264 (only for `emulator adapter`)")
+        install_hint(PHONE, family) + " (only for `emulator adapter`)")
     prof = emulator._load("prepare").load_profile(profile)
     sdir = emulator._load("prepare").state_dir(prof, state_dir)
     probe = sdir
@@ -282,6 +317,9 @@ def build_parser():
 
 
 def main(argv=None):
+    # Debian keeps sfdisk, mkswap and debugfs in directories that are not on a user's PATH.
+    have = os.environ.get("PATH", os.defpath).split(os.pathsep)
+    os.environ["PATH"] = os.pathsep.join(have + [d for d in ("/usr/sbin", "/sbin") if d not in have])
     ap = build_parser()
     args = ap.parse_args(argv)
     if not args.command:

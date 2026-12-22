@@ -457,7 +457,7 @@ class Rootfs(object):
 def against_rootfs(path, image):
     """Every needed library and every (symbol, version) looked up in the developer's own rootfs."""
     if not shutil.which("debugfs"):
-        raise DevkitError("sdk_check", "debugfs is not installed", hint="dnf install e2fsprogs",
+        raise DevkitError("sdk_check", "debugfs is not installed", hint="install the package e2fsprogs",
                           exit_code=EXIT_CONFIG)
     e, bad = read_elf(path), []
     with tempfile.TemporaryDirectory(prefix="odh-abi-") as t:

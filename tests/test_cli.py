@@ -73,11 +73,32 @@ class DoctorTest(unittest.TestCase):
         for c in rep["checks"]:
             self.assertTrue(c["state"] == "ok" or c["fix"], c)
 
-    def test_a_missing_program_names_its_package(self):
-        with mock.patch.object(standalone.shutil, "which", return_value=None):
-            by = {c["name"]: c for c in standalone.checks("usa-sop-10.031", None)}
-        self.assertEqual(by["qemu-system-i386"]["state"], "missing")
-        self.assertIn("dnf install", by["qemu-system-i386"]["fix"])
+    def test_a_missing_program_names_its_package_on_each_system(self):
+        for family, want in (("debian", "sudo apt install qemu-utils"), ("fedora", "sudo dnf install qemu-img"),
+                             (None, "Ubuntu call it qemu-utils")):
+            with mock.patch.object(standalone.shutil, "which", return_value=None), \
+                    mock.patch.object(standalone, "distro_family", return_value=family):
+                by = {c["name"]: c for c in standalone.checks("usa-sop-10.031", None)}
+            self.assertEqual(by["qemu-img"]["state"], "missing")
+            self.assertIn(want, by["qemu-img"]["fix"])
+
+    def test_the_system_is_read_from_os_release(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = os.path.join(t, "os-release")
+            for text, want in (('NAME="Ubuntu"\nID=ubuntu\nID_LIKE=debian\n', "debian"), ("ID=debian\n", "debian"),
+                               ("VERSION_ID=44\nID=fedora\n", "fedora"), ('ID="rocky"\nID_LIKE="rhel centos fedora"\n', "fedora"),
+                               ("ID=arch\n", None)):
+                with open(p, "w") as f:
+                    f.write(text)
+                self.assertEqual(standalone.distro_family(p), want, text)
+            self.assertIsNone(standalone.distro_family(os.path.join(t, "absent")))
+
+    def test_kvm_is_not_used_for_the_guest_on_another_processor(self):
+        run = standalone.emulator._load("run")
+        with mock.patch.object(run.os, "access", return_value=True):
+            for machine, want in (("x86_64", True), ("aarch64", False)):
+                with mock.patch.object(run.os, "uname", return_value=mock.Mock(machine=machine)):
+                    self.assertEqual(run.kvm_usable(), want, machine)
 
 
 class ProfileTest(unittest.TestCase):
