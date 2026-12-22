@@ -54,7 +54,8 @@ Edit `opendh_apps/hello/src/main.c` and repeat `emulator run hello`: the guest k
 | | |
 |---|---|
 | [Getting started](docs/getting-started.md) | both paths above, step by step |
-| [Firmware images](docs/firmware.md) | which files you need, how they are checked, other regions |
+| [Firmware images](docs/firmware.md) | which files you need, how they are checked |
+| [Regions](docs/regions.md) | what has been tried on each region, how to add yours |
 | [Your first app](docs/first-app.md) | change the sample, make your own, test it |
 | [Emulator](docs/emulator.md) | every command, keys, scenarios, snapshots, reset |
 | [Test suites for your own product](docs/suites.md) | run your repository's checks here; the simulated phone adapter |

@@ -1,0 +1,216 @@
+{
+ "name": "gcc-sop-014",
+ "status": "boots",
+ "description": "Genesis DH 9.2-inch, Middle East DH.MES.SOP.10.014, factory kernel 2.6.37 (7.63)",
+ "inputs": {
+  "boot": {
+   "path": "gcc-sop-014/boot.raw",
+   "sha256": "de2156ff375dafd518ecf3fc79bb4ca33c7c19ea5c0ff96506b469f3217e55b5",
+   "note": "the /boot partition (ext3), 213852160 bytes"
+  },
+  "rootfs": {
+   "path": "gcc-sop-014/rootfs.raw",
+   "sha256": "2f8cc6055071b362170af2b22b14ed9607d6855ce736e4289a8f877c82f3ab63",
+   "note": "the read-only root partition (ext4), 3224305664 bytes; /etc/version.txt lists DH.MES.SOP.10.014"
+  },
+  "kernel": {
+   "path": "gcc-sop-014/vmlinuz",
+   "sha256": "5bce7f06739f06a177b344c807951470bd6d9a257d5e54f4180b55e8167e24e7",
+   "note": "the kernel file the boot partition starts by default"
+  }
+ },
+ "factory_cmdline": "ro root=/dev/sda2 rootfstype=ext4 quiet vga=current micom.ts_height=1440 lpj=1299997 rootflags=data=journal",
+ "partitions": [
+  {
+   "number": 1,
+   "type": "83",
+   "image": "boot"
+  },
+  {
+   "number": 2,
+   "type": "83",
+   "image": "rootfs"
+  },
+  {
+   "number": 3,
+   "type": "82",
+   "fs": "swap",
+   "mib": 256
+  },
+  {
+   "number": 5,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 16,
+   "label": "sda5"
+  },
+  {
+   "number": 6,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 16,
+   "label": "sda6"
+  },
+  {
+   "number": 7,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 1536,
+   "label": "rw_data"
+  },
+  {
+   "number": 8,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 1024,
+   "label": "log_data"
+  },
+  {
+   "number": 9,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 64,
+   "label": "backup"
+  },
+  {
+   "number": 10,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 768,
+   "label": "usr_data"
+  },
+  {
+   "number": 11,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 32,
+   "label": "vr"
+  },
+  {
+   "number": 12,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 32,
+   "label": "gracenote"
+  },
+  {
+   "number": 13,
+   "type": "83",
+   "fs": "ext4",
+   "mib": 256,
+   "label": "common_data"
+  }
+ ],
+ "partition_note": "partitions 1 and 2 are your images; the others are made empty, at a workable size",
+ "rw_seed_partition": 7,
+ "rw_seed": [
+  {
+   "path": "/home",
+   "mode": "0755"
+  },
+  {
+   "path": "/home/meego",
+   "mode": "0755",
+   "uid": 500,
+   "gid": 500
+  },
+  {
+   "path": "/media",
+   "mode": "0755"
+  },
+  {
+   "path": "/mnt",
+   "mode": "0755"
+  },
+  {
+   "path": "/opt",
+   "mode": "0755"
+  },
+  {
+   "path": "/root",
+   "mode": "0700"
+  },
+  {
+   "path": "/srv",
+   "mode": "0755"
+  },
+  {
+   "path": "/tmp",
+   "mode": "1777"
+  },
+  {
+   "path": "/var",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/lock",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/run",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/log",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/lib",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/lib/dbus",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/cache",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/cache/fontconfig",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/spool",
+   "mode": "0755"
+  },
+  {
+   "path": "/var/tmp",
+   "mode": "1777"
+  },
+  {
+   "path": "/data",
+   "mode": "0755"
+  },
+  {
+   "path": "/data/app_settings",
+   "mode": "0755",
+   "uid": 500,
+   "gid": 500
+  },
+  {
+   "path": "/data/uish",
+   "mode": "0755",
+   "uid": 500,
+   "gid": 500
+  },
+  {
+   "path": "/data/debug",
+   "mode": "0755"
+  },
+  {
+   "path": "/data/app_settings/localtime",
+   "symlink": "/usr/share/zoneinfo/America/New_York"
+  }
+ ],
+ "rw_seed_note": "the directories the factory system expects on its writable partition at first boot",
+ "micom_params": {
+  "country": 4
+ },
+ "micom_params_note": "kernel module options the vehicle controller would supply; country 4 = the Middle East",
+ "home_tap": [
+  1067,
+  400
+ ],
+ "home_tap_note": "a tile on the home screen for the smoke suite to tap; this region shows four tiles, and the usual spot is empty"
+}

@@ -603,7 +603,8 @@ class Runner(object):
                    {"mean_luma": round(mean_luma(f), 1)})
         # a tap navigates away from HOME, HOME comes back
         before = region_digest(f, [0, 93, 1280, 627])
-        self.g.tap(937, 255)
+        # a profile names another spot when its home screen has no tile there
+        self.g.tap(*self.eng.prepare.load_profile(self.g.profile).get("home_tap", [937, 255]))
         v, dt = self.g.wait(lambda: region_digest(self.g.frame(), [0, 93, 1280, 627]) != before or None, 8, 0.4)
         self.check(S, "guest", "a tap on HOME changes the factory screen", bool(v), L,
                    {"seconds": dt, "front": self.g.front()})
