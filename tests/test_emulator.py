@@ -249,6 +249,21 @@ class InputBridgeTest(unittest.TestCase):
     def bridge(self):
         return load("odh_qemu_input", "guest", "opendh-qemu-input.py")
 
+    def test_the_tablet_is_unbound_once_the_driver_has_loaded(self):
+        mod, tries, got = self.bridge(), [], io.StringIO()
+        got.close = lambda: None
+
+        def opener(path, mode):
+            tries.append(path)
+            if len(tries) < 4:
+                raise IOError(2, "not there yet")
+            return got
+        mod.open, mod.log = opener, lambda text: None
+        self.assertTrue(mod.usb_bind("2-1:1.0", "unbind"))
+        self.assertEqual((len(tries), got.getvalue()), (4, "2-1:1.0"))
+        del tries[:]
+        self.assertFalse(mod.usb_bind("2-1:1.0", "unbind", seconds=0))
+
     def test_every_named_key_reaches_its_code(self):
         mod = self.bridge()
         keys = emulator.Engine().run.KEYS

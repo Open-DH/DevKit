@@ -114,13 +114,21 @@ def usb_interface(node):
     return None
 
 
-def usb_bind(interface, what):
-    try:
-        f = open("/sys/bus/usb/drivers/usbhid/" + what, "w")
-        f.write(interface)
-        f.close()
-    except IOError:
-        log("cannot %s %s" % (what, interface))
+def usb_bind(interface, what, seconds=10):
+    # The tablet's node appears while usbhid is still loading; the driver's bind and
+    # unbind files come only after that. Try until they are there.
+    end = time.time() + seconds
+    while True:
+        try:
+            f = open("/sys/bus/usb/drivers/usbhid/" + what, "w")
+            f.write(interface)
+            f.close()
+            return True
+        except IOError:
+            if time.time() >= end:
+                log("cannot %s %s" % (what, interface))
+                return False
+            time.sleep(0.05)
 
 
 def is_tablet(name):
