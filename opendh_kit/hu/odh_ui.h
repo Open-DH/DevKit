@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 OpenDH Contributors */
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
 /*
  * odh_ui.h - App Kit UI layer for apps: kit names for the GL types, the
  * OpenDH design tokens, the front-area layout and a frame pacer.

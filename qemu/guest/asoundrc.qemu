@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 # QEMU virtual head unit only, installed as /home/meego/.asoundrc. On the head unit an
 # app's shared dmix sits on hw:0,1 (Cirrus Digital); QEMU's HDA codec has no digital
 # device, so here it sits on hw:0,0. SIMULATED: the amplifier and controller routing

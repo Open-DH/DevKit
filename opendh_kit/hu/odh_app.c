@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 OpenDH Contributors */
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
 /* odh_app.c - see odh_app.h. */
 #ifndef _GNU_SOURCE
 #define _GNU_SOURCE

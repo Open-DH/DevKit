@@ -1,4 +1,6 @@
 #!/usr/bin/python
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 # opendh-qemu-gst-launch: QEMU virtual head unit only. Python 2.6, ctypes GStreamer 0.10.
 #
 # Stands in for /usr/bin/gst-launch-0.10 on the PATH of an app that decodes H.264

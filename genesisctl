@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """OpenDH DevKit command line (see devkit/standalone.py)."""
 import os
 import sys

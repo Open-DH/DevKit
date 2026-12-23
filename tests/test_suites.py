@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """Suite files (devkit/emulator_suite.py) and the simulated adapter's host side, without a guest."""
 import json
 import os

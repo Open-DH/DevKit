@@ -1,4 +1,6 @@
 #!/usr/bin/python
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: MIT
 # Runs in the guest (Python 2.6): opens the simulated adapter through the factory libusb,
 # starts a session and prints one JSON line with what arrived. It stops when it has seen
 # enough of everything, or after SECONDS. usage: probe.py SECONDS

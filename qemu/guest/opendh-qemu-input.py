@@ -1,4 +1,6 @@
 #!/usr/bin/python
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 # opendh-qemu-input: QEMU virtual head unit only. Python 2.6 (the guest's).
 #
 # On the DIS the kernel micom driver turns MICOM SPI frames into input devices

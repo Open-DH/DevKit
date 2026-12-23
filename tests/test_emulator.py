@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """The emulator's host side: the QEMU command line, the serial shell protocol, the
 transfer disk, input codes, controller rules, scenarios and the test runner's helpers.
 

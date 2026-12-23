@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-FileCopyrightText: 2025 lvalen91
+# SPDX-License-Identifier: Apache-2.0 AND MIT
 """The simulated CPC200-CCPA adapter (qemu/stubs/cpc200_sim.py), without QEMU.
 
 A small usbredir client plays QEMU's part. OFFLINE; nothing here is about a phone.

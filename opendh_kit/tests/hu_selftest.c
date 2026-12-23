@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 OpenDH Contributors */
+/* SPDX-License-Identifier: Apache-2.0 */
 /* hu_selftest.c - App Kit self-test. Build it with `make -C opendh_kit` and run it in the
  * emulator guest (docs/first-app.md).
  * Prints "ok <name>" / "FAIL <name>" per check and "ODH_SELFTEST PASS|FAIL n/m". */

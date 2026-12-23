@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """QEMU screendump frames: read a PPM, write a PNG. Standard library only."""
 import struct
 import zlib

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 # EGL/GLES2 over the factory Mesa GLX: QEMU virtual head unit only (see egl_glx.c).
 #   make            -> out/libEGL.so.1, out/libGLESv2.so.2 (i686, glibc 2.15 or older)
 # Needs the DevKit compiler: genesisctl sdk setup, then eval "$(genesisctl sdk env)".

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """The stateful MICOM model behind the emulator's stub. Host only, SIMULATED.
 
 Expected lengths, order and timing come from the MICOM image and from bus captures; see the

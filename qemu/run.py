@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """Start, inspect and stop the QEMU virtual Genesis DH head unit.
 
 The guest has no network device at all. Its only host links are Unix sockets

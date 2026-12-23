@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """The SDK installer's safety: pinned packages, contained unpacking, honest ABI checks. Offline."""
 import hashlib
 import io

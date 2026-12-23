@@ -1,4 +1,6 @@
 #!/usr/bin/python
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 # opendh-qemu-audio: QEMU virtual head unit only. Python 2.6 (the guest's).
 #
 # Deterministic audio checks and a prerecorded "microphone" for the QEMU guest.

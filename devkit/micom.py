@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """The simulated vehicle controller (MICOM) as a suite sees it: its log, its state, factory requests.
 
     from devkit.micom import Micom

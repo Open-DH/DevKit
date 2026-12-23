@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 # OpenDH App Kit self-test for the head unit (OFFLINE). make -C opendh_kit
 # Needs the DevKit compiler: genesisctl sdk setup, then eval "$(genesisctl sdk env)".
 CFLAGS  := -std=gnu99 -Wall -Wextra -Werror -O2 -march=atom -mtune=atom -I hu

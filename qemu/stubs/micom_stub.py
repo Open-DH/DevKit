@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """Host-side stand-in for the DIS MICOM, attached to a QEMU guest channel socket.
 
 SIMULATED. It is not the MICOM firmware and knows nothing about its behaviour

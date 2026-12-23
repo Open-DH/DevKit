@@ -1,4 +1,6 @@
 #!/usr/bin/python
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 # opendh-qemu-gate: QEMU virtual head unit only. Python 2.6 (the guest's).
 #
 # An inittab "wait" entry just before uxlaunch, so UISH starts only once the

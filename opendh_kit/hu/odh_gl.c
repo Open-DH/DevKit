@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 OpenDH Contributors */
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
 /*
  * odh_gl.c — EGL/GLES2 renderer: one textured-quad program, premultiplied
  * alpha, render targets, Xft text textures and a glReadPixels screenshot.

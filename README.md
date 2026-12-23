@@ -19,8 +19,7 @@ test them on your computer, in an emulator that boots the original factory syste
 This repository contains no firmware and cannot supply any. It works only with the emulator:
 nothing here connects to a vehicle or installs anything on one.
 
-> **Preview, no license yet.** No license has been granted for this code. Ask the maintainers
-> before you copy or redistribute it. See [NOTICE.md](NOTICE.md).
+> **Developer preview.** The code is open source: see [license and names](#license-and-names).
 
 ## Start without firmware
 
@@ -65,5 +64,21 @@ Edit `opendh_apps/hello/src/main.c` and repeat `emulator run hello`: the guest k
 | [What works and what does not](docs/support.md) | tested versions, simulated parts, limits |
 | [Regions](docs/regions.md) | what has been tried on each region, how to add yours |
 | [Troubleshooting](docs/troubleshooting.md) | |
+
+## License and names
+
+Copyright 2026 OpenDH Contributors.
+
+| Part | License |
+|---|---|
+| DevKit tools, emulator, tests: every file not listed below | [Apache-2.0](LICENSE) |
+| App Kit code that is built into your app (`opendh_kit/hu/`) | [Apache-2.0](LICENSE) or [MIT](LICENSES/MIT.txt), your choice |
+| Examples (`opendh_apps/hello/`, `examples/`) | [MIT](LICENSES/MIT.txt) |
+| App template (`opendh_kit/templates/`) and what `genesisctl app new` makes from it | [MIT-0](LICENSES/MIT-0.txt): your app is yours, no notice needed |
+| Documentation | [CC BY 4.0](LICENSES/CC-BY-4.0.txt); code samples inside it are Apache-2.0 |
+| OpenDH name and logo | Not licensed: [names and logos](TRADEMARKS.md) |
+
+These licenses cover this repository only. They give no right to any firmware, factory program or
+image you use with it. Material from others: [third-party notices](THIRD_PARTY_NOTICES.md).
 
 OpenDH is not affiliated with or endorsed by Hyundai, Genesis or LG.

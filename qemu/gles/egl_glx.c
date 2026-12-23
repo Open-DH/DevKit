@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 OpenDH Contributors */
+/* SPDX-License-Identifier: Apache-2.0 */
 /*
  * libEGL.so.1 for the QEMU virtual head unit only: EGL 1.4 over GLX.
  *

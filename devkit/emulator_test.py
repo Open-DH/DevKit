@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """``genesisctl emulator test``: automated tests in the QEMU virtual head unit.
 
 The guest is the factory MeeGo userspace (UISH, dhavn_wm, the OEM apps) on the

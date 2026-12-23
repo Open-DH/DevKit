@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """A stateful model of the head unit's MICOM, for the QEMU stub and for host tests.
 
 SIMULATED. It answers requests the way a firmware description says (stubs/micom/NAME.json): which

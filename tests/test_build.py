@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """Builds with the installed SDK (tests/run.py --sdk). Fails, not skips, when it is absent."""
 import os
 import shutil

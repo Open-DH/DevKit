@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """Generate a new OpenDH app from opendh_kit/templates/x11-app.
 
     new_app.py ID [--name NAME] [--dir DIR]       (genesisctl app new wraps this)

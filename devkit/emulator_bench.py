@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """genesisctl emulator bench: how fast the QEMU virtual head unit is on this computer.
 
 Numbers describe this host and the software renderer. They say nothing about

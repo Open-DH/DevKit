@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 OpenDH Contributors */
+/* SPDX-License-Identifier: Apache-2.0 */
 /*
  * libGLESv2.so.2 for the QEMU virtual head unit only: GLES2 on the factory
  * Mesa 7.9.2 libGL.so.1 (desktop GL 2.1, swrast). See egl_glx.c.

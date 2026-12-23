@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 OpenDH Contributors */
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
 /*
  * odh_keysock.h - key-event publisher (opendh_kit/README.md).
  *

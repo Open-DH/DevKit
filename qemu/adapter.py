@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """The SIMULATED phone-projection adapter on the guest's free USB 2.0 port.
 
 stubs/cpc200_sim.py, a scripted CPC200-CCPA adapter and phone, behind QEMU's usb-redir

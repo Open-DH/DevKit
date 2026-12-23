@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 OpenDH Contributors */
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
 /* odh_contract.h - versions and exit codes of the OpenDH app contract (opendh_kit/README.md). */
 #ifndef ODH_CONTRACT_H
 #define ODH_CONTRACT_H

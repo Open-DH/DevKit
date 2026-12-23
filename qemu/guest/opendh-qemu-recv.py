@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """Install a host-sent tar from the OpenDH QEMU transfer disk (guest side).
 
 Python 2.6 (the factory interpreter). The host writes, from byte 0 of the

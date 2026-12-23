@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """genesisctl emulator apps | run | play | diag: the everyday loop.
 
 Everything here talks to the local QEMU guest only; nothing can reach a vehicle.

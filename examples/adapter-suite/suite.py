@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: MIT
 """An example suite file, and the test of the simulated adapter itself.
 
     ./genesisctl emulator test --suite-file examples/adapter-suite/suite.py

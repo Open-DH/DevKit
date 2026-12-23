@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """Derive a disposable QEMU disk for a Genesis DH head unit from user-supplied images.
 
 Reads the original images (never writes them), checks their SHA-256 against the

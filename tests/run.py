@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """Run the tests that need no firmware and print exactly what ran.
 
     python3 tests/run.py                 the host tests

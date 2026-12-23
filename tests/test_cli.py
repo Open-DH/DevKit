@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """genesisctl without firmware: help, doctor, profiles, scaffolding and clear refusals."""
 import contextlib
 import hashlib

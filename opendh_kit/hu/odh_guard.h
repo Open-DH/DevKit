@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 OpenDH Contributors */
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
 /*
  * odh_guard.h - one factory-takeover verdict for every OpenDH app.
  *

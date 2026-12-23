@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """genesisctl sdk: a reproducible compiler and sysroot for native head-unit apps.
 
     genesisctl sdk setup            fetch and unpack the pinned packages (about 43 MB)

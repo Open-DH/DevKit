@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """Where this checkout keeps things: the same code runs at a repository root or one level down."""
 import os
 

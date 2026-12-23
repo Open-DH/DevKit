@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-FileCopyrightText: 2025 lvalen91
+# SPDX-License-Identifier: Apache-2.0 AND MIT
 """SIMULATED CarlinKit CPC200-CCPA adapter for the QEMU virtual head unit.
 
 QEMU's usb-redir device connects to this process over a unix socket and the guest
@@ -18,7 +21,7 @@ NOT modelled: iPhone, iAP2, Wi-Fi/Bluetooth, authentication, the adapter's secon
 is never evidence about CarPlay with a phone. No adapter firmware is involved.
 
 Sources: descriptors measured on one adapter; message numbers and layouts partly from
-community documentation (NOTICE.md); usbredir protocol 0.7.
+community documentation (THIRD_PARTY_NOTICES.md); usbredir protocol 0.7.
 """
 import argparse
 import json

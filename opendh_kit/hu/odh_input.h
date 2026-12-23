@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 OpenDH Contributors */
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
 /*
  * odh_input.h - physical-button client for OpenDH apps (key events, opendh_kit/README.md).
  *

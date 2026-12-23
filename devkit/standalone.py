@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """genesisctl for the emulator-only DevKit: doctor, profile, sdk, app, emulator.
 
 Everything runs on this computer. There is no transport to a head unit in this program,

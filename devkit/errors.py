@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """One error type with a stable code, and the process exit codes of genesisctl."""
 
 EXIT_OK = 0

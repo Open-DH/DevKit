@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """``genesisctl emulator``: the QEMU virtual Genesis DH head unit (local only).
 
 Every command here acts on a QEMU guest on this machine, through Unix sockets

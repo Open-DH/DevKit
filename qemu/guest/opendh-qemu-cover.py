@@ -1,4 +1,6 @@
 #!/usr/bin/python
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 # opendh-qemu-cover: QEMU virtual head unit only. Python 2.6 (the guest's), ctypes Xlib.
 #
 # A SIMULATED factory takeover: maps one override-redirect window with a factory

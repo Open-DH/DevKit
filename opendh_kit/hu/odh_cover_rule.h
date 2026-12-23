@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 OpenDH Contributors */
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
 /* odh_cover_rule.h - is this window a factory screen that took over the front panel?
  *
  * What can be seen on the screen: the factory draws a status strip over the top of every

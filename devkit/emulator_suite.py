@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """Test suites that live outside the DevKit: ``genesisctl emulator test --suite-file PATH.py``.
 
 The file defines ``NAME = "my-suite"`` and ``run(ctx)``. It gets the same guest, snapshot

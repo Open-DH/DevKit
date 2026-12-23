@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """The factory userspace against the stateful MICOM model, over the factory D-Bus interface.
 
     genesisctl emulator test --suite-file tests/suites/micom_suite.py

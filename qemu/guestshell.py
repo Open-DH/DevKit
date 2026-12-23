@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 OpenDH Contributors
+# SPDX-License-Identifier: Apache-2.0
 """Run commands in, and copy files to, the QEMU guest over its serial root shell.
 
 The guest has no network device. The serial-shell compat patch puts a root

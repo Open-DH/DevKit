@@ -1,10 +1,7 @@
-# Notices
+# Third-party notices
 
-**License.** This is a private preview. No license is granted for this repository's code yet:
-access to it is not permission to copy, publish or redistribute it.
-
-**Names.** Hyundai, Genesis and LG are trademarks of their owners. OpenDH is not affiliated
-with or endorsed by them.
+The license of the DevKit itself is in the [README](README.md#license-and-names). Names and logos:
+[TRADEMARKS.md](TRADEMARKS.md).
 
 **Not included.** No firmware, factory program, factory library, font, picture or proprietary
 header or source file is part of this repository. The emulator needs firmware images that you supply and are
@@ -20,8 +17,8 @@ If you pass a copy of the unpacked SDK to someone else, you become its distribut
 duties of those licenses, such as providing source. QEMU and FFmpeg are installed by you and run
 as separate programs.
 
-**Logo.** The letters of the logo's tagline are outlines drawn from Noto Sans (SIL Open Font
-License 1.1). No font file is included.
+**Logo.** Its terms are in [TRADEMARKS.md](TRADEMARKS.md). The letters of the logo's tagline are
+outlines drawn from Noto Sans (SIL Open Font License 1.1). No font file is included.
 
 **Simulated adapter.** `qemu/stubs/cpc200_sim.py` imitates a CarlinKit CPC200-CCPA adapter so
 that phone-projection apps can be tested without one. It contains no firmware or code of that
@@ -59,4 +56,7 @@ unit, and is not a clean-room design. `qemu/stubs/micom_rules.json`, `qemu/stubs
 the scenarios contain command numbers, reply lengths and framing learned that way, so that the
 factory software can start without the vehicle's controller. Process and window names, device
 names, key codes, screen measurements and the files that `qemu/prepare.py` adapts have the same
-origin. There is no factory program code and no recorded vehicle data.
+origin. The controller descriptions in `qemu/stubs/micom/` also give the
+address where a fact was read in the controller firmware, reply sizes, default reply values and
+answer times; a few entries were compared with one car's bus traffic. There is no factory program
+code and no recording from a vehicle.

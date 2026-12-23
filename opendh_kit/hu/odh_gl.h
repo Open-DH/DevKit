@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 OpenDH Contributors */
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
 /*
  * odh_gl.h — the App Kit GPU renderer (EGL 1.4 + OpenGL ES 2.0).
  *

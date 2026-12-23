@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 OpenDH Contributors */
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
 /* odh_platform.h - the head unit's screen, buttons and shared paths. */
 #ifndef ODH_PLATFORM_H
 #define ODH_PLATFORM_H

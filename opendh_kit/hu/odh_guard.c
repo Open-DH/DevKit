@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 OpenDH Contributors */
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
 /* odh_guard.c - see odh_guard.h. Pure Xlib, no allocation besides XQueryTree's. */
 #include <stdio.h>
 #include <string.h>
