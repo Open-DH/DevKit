@@ -204,5 +204,5 @@
  "micom_params": {
   "country": 0
  },
- "micom_params_note": "country 0 is the kernel's default (Korea), 1 is North America; other codes are unknown"
+ "micom_params_note": "country 0 is the kernel's default (Korea), 1 is North America; the others are in docs/regions.md"
 }

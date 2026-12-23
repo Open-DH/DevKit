@@ -202,7 +202,7 @@ def cmd_profile(args):
         for key, (path, want) in sorted(prep.resolve_inputs(prof, root).items()):
             got = prep.sha256(path) if os.path.isfile(path) else None
             rows.append({"input": key, "path": path, "expected": want, "sha256": got,
-                         "state": "missing" if got is None else "ok" if got == want else "mismatch"})
+                         "state": "missing" if got is None else "ok" if got in prep.accepted(prof, key) else "mismatch"})
         ok = all(r["state"] == "ok" for r in rows)
         if js:
             emit_json({"ok": ok, "profile": prof["name"], "inputs": rows})

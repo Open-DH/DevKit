@@ -63,6 +63,7 @@ Edit `opendh_apps/hello/src/main.c` and repeat `emulator run hello`: the guest k
 | [App kit](opendh_kit/README.md) | the rules an app follows and the code that does it for you |
 | [Compiler](docs/sdk.md) | what is downloaded, and use from another build system |
 | [What works and what does not](docs/support.md) | tested versions, simulated parts, limits |
+| [Regions](docs/regions.md) | what has been tried on each region, how to add yours |
 | [Troubleshooting](docs/troubleshooting.md) | |
 
 OpenDH is not affiliated with or endorsed by Hyundai, Genesis or LG.

@@ -81,6 +81,35 @@ STUB = os.path.join(HERE, "stubs", "micom_stub.py")
 DEFAULT_RULES = os.path.join(HERE, "stubs", "micom_rules.json")
 
 
+#: Stateful controller models by country, for rules that use one ("model" in the file).
+REGION_MODELS = {0: "kor-2015", 1: "na-2015", 4: "mes-2015"}
+
+
+def region_rules(prof, sdir, rules):
+    """The controller's reply rules for this profile's region.
+
+    The stock rules answer the variant request (0204) with country 1. For a profile of another
+    country a copy with that code is written to the state directory. If the rules name a model,
+    the copy names that region's, or none when there is none. Your own --rules are used as they are.
+    """
+    country = prof.get("micom_params", {}).get("country", 1)
+    if rules != DEFAULT_RULES or country == 1:
+        return rules
+    with open(rules) as f:
+        doc = json.load(f)
+    for rule in doc["rules"]:
+        if rule["on"] == "0204":
+            for reply in rule["reply"]:
+                reply[1] = reply[1][:2] + "%02x" % country + reply[1][4:]
+            rule["meaning"] = "byte 1 is the country (%d, from the profile)" % country
+    if "model" in doc:                  # a model answers before the rules, so it must match
+        doc["model"] = REGION_MODELS.get(country)
+    out = os.path.join(sdir, "micom_rules.json")
+    with open(out, "w") as f:
+        json.dump(doc, f, indent=1)
+    return out
+
+
 def start_stubs(sdir, names, rules, scenario=None, booted=False):
     """Attach a host stub to each named channel. SIMULATED peers, logged as JSONL."""
     p = paths(sdir)
@@ -397,10 +426,11 @@ def cmd_start(args):
     if bad:
         raise GuestError("unknown stub channel %s (have %s)" % (",".join(bad), ",".join(have)))
     scenario = getattr(args, "scenario", None)
-    stub_pids = start_stubs(sdir, stubs, None if args.rules == "none" else args.rules,
+    rules = region_rules(prof, sdir, args.rules)
+    stub_pids = start_stubs(sdir, stubs, None if rules == "none" else rules,
                             scenario=scenario)
     json.dump({"pid": pid, "stage": args.stage, "headless": args.headless,
-               "asset_root": asset_root, "stubs": stub_pids, "rules": args.rules,
+               "asset_root": asset_root, "stubs": stub_pids, "rules": rules,
                "scenario": scenario, "machine": opts,
                "started": time.time(), "cmd": cmd}, open(p["state"], "w"), indent=1)
     print("started pid %d (stage %s, %d vCPU, %d MiB, MICOM link %s, audio %s%s); serial log %s"

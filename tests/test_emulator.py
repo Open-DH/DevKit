@@ -24,6 +24,7 @@ import time
 import types
 import unittest
 import wave
+from unittest import mock
 
 from devkit import emulator, emulator_bench, emulator_dx as dx, emulator_test as et, standalone
 from devkit.errors import DevkitError, EXIT_OFFLINE
@@ -108,6 +109,43 @@ class QemuCommandTest(unittest.TestCase):
         for name in ("input-bridge", "xfer-recv"):
             src = eng.prepare.COMPAT_PATCHES[name]["source"]
             self.assertTrue(os.path.isfile(src), src)
+
+
+class RegionRules(unittest.TestCase):
+    """The simulated controller names the same country as the profile."""
+    eng = emulator.Engine()
+
+    def country(self, prof, rules=None):
+        with tempfile.TemporaryDirectory() as d:
+            path = self.eng.run.region_rules(prof, d, rules or self.eng.run.DEFAULT_RULES)
+            if path == "none":
+                return path
+            with open(path) as f:
+                doc = json.load(f)
+        return next(r for r in doc["rules"] if r["on"] == "0204")["reply"][0]
+
+    def test_each_profile_gets_its_own_country(self):
+        for name, want in (("usa-sop-10.031", 1), ("kr-sop-10.065", 0), ("gcc-sop-014", 4)):
+            prof = self.eng.prepare.load_profile(name)
+            self.assertEqual(prof["micom_params"]["country"], want)
+            self.assertEqual(self.country(prof), ["8204", "00%02x00000000000000" % want])
+
+    def test_a_model_follows_the_country(self):
+        with tempfile.TemporaryDirectory() as d:
+            stock = os.path.join(d, "stock.json")
+            with open(self.eng.run.DEFAULT_RULES) as f:
+                doc = dict(json.load(f), model="na-2015")
+            with open(stock, "w") as f:
+                json.dump(doc, f)
+            with mock.patch.object(self.eng.run, "DEFAULT_RULES", stock):
+                for country, want in ((0, "kor-2015"), (4, "mes-2015"), (5, None)):
+                    with open(self.eng.run.region_rules({"micom_params": {"country": country}}, d, stock)) as f:
+                        self.assertEqual(json.load(f)["model"], want)
+
+    def test_your_own_rules_are_used_as_they_are(self):
+        prof = self.eng.prepare.load_profile("gcc-sop-014")
+        self.assertEqual(self.country(prof, "none"), "none")
+        self.assertEqual(self.eng.run.region_rules(prof, "/nonexistent", "mine.json"), "mine.json")
 
 
 class FakeGuest(threading.Thread):

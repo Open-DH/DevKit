@@ -10,8 +10,11 @@
   },
   "rootfs": {
    "path": "usa-sop-10.031/rootfs.raw",
-   "sha256": "c46e3b4c0e9bd122292e8128fb20ddb5ff7e9de0c3ffc99275fcab87cfa7ee6d",
-   "note": "the read-only root partition (ext4), 3224305664 bytes; /etc/version.txt lists DH.USA.SOP.10.031"
+   "sha256": "7735bfbe4265d1b0dd688e57556c94c83d7f657c9262b15969538106e772619c",
+   "note": "the read-only root partition (ext4), 3224305664 bytes; /etc/version.txt lists DH.USA.SOP.10.031",
+   "also_sha256": {
+    "c46e3b4c0e9bd122292e8128fb20ddb5ff7e9de0c3ffc99275fcab87cfa7ee6d": "the same image after it was mounted: only 10 bytes of the ext4 superblock differ (mount time, write time, mount count, state)"
+   }
   },
   "kernel": {
    "path": "usa-sop-10.031/vmlinuz",

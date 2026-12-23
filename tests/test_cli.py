@@ -148,6 +148,19 @@ class ProfileTest(unittest.TestCase):
             left = os.listdir(state) if os.path.isdir(state) else []
             self.assertEqual([n for n in left if n.endswith((".raw", ".qcow2"))], [], case)
 
+    def test_a_known_equivalent_image_is_accepted_and_others_are_not(self):
+        h = lambda b: hashlib.sha256(b).hexdigest()   # noqa: E731
+        prof = os.path.join(self.dir, "p.json")
+        spec = {n: {"path": n, "sha256": h(n.encode())} for n in ("boot", "kernel", "rootfs")}
+        spec["rootfs"]["also_sha256"] = {h(b"mounted once"): "why"}
+        with open(prof, "w") as f:
+            json.dump({"name": "p", "inputs": spec}, f)
+        for n in ("boot", "kernel"):
+            self.put(n, n.encode())
+        for data, want in ((b"rootfs", 0), (b"mounted once", 0), (b"mounted twice", EXIT_GENERIC)):
+            self.put("rootfs", data)
+            self.assertEqual(quiet("profile", "check", prof, "--asset-root", self.dir)[0], want, data)
+
     def test_new_profile_has_real_hashes_and_is_unverified(self):
         for n in ("b", "r", "k"):
             self.put(n, n.encode())

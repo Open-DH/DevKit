@@ -53,6 +53,12 @@ def resolve_inputs(prof, asset_root):
     return out
 
 
+def accepted(prof, key):
+    """Every SHA-256 the profile takes for an input: the pinned one, then known equivalents."""
+    spec = prof["inputs"][key]
+    return [spec["sha256"]] + sorted(spec.get("also_sha256", {}))
+
+
 def state_dir(prof, override=None):
     if override:
         return override
@@ -61,17 +67,19 @@ def state_dir(prof, override=None):
     return os.path.join(base, prof["name"])
 
 
-def verify_inputs(inputs):
+def verify_inputs(prof, inputs):
+    """Problems found. Records in ``inputs`` the hash each file really has."""
     bad = []
     for key, (p, want) in sorted(inputs.items()):
         if not os.path.isfile(p):
             bad.append("%s: missing %s" % (key, p))
             continue
         got = sha256(p)
-        if got != want:
+        if got not in accepted(prof, key):
             bad.append("%s: mismatch: sha256 %s, but the profile needs %s (%s)" % (key, got, want, p))
         else:
-            print("ok  %-8s %s" % (key, want[:16]))
+            inputs[key] = (p, got)
+            print("ok  %-8s %s" % (key, got[:16]))
     return bad
 
 
@@ -404,7 +412,7 @@ def main(argv=None):
     if a.overlay_only:
         make_overlay(sdir)
         return 0
-    bad = verify_inputs(inputs)
+    bad = verify_inputs(prof, inputs)
     if bad:
         print("\n".join(bad), file=sys.stderr)
         return 1
