@@ -36,6 +36,12 @@ class Micom(object):
         if reply != "ok":
             raise RuntimeError("%s: %s" % (line, reply))
 
+    def region_model(self):
+        """The model the profile's country should get, or None when that country has none."""
+        eng = self.ctx._r.eng
+        prof = eng.prepare.load_profile(self.ctx._r.g.profile)
+        return eng.run.REGION_MODELS.get(prof.get("micom_params", {}).get("country", 1))
+
     def mark(self):
         return os.path.getsize(self.path)
 

@@ -12,7 +12,11 @@ import subprocess
 import sys
 import tempfile
 import time
+import types
 import unittest
+
+from devkit import emulator
+from devkit.micom import Micom
 
 STUBS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "qemu", "stubs")
 sys.path.insert(0, STUBS)
@@ -288,6 +292,15 @@ class StubTest(unittest.TestCase):
             json.dump({"name": "own", "rules": [{"on": "0293", "reply": [["8293", "09"]]}]}, f)
         self.start("--scenario", path, "--booted")
         self.assertEqual(self.talk(["02930000"], 0.4), ["8293 09"])
+
+
+class SuiteHelper(unittest.TestCase):
+    def test_a_suite_expects_the_model_of_its_profile(self):
+        ctx = types.SimpleNamespace(_r=types.SimpleNamespace(
+            sdir="/nonexistent", eng=emulator.Engine(), g=types.SimpleNamespace(profile=None)))
+        for name, want in (("usa-sop-10.031", "na-2015"), ("kr-sop-10.065", "kor-2015"), ("gcc-sop-014", "mes-2015")):
+            ctx._r.g.profile = name
+            self.assertEqual(Micom(ctx).region_model(), want)
 
 
 if __name__ == "__main__":

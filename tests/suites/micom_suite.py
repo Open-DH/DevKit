@@ -21,7 +21,8 @@ def run(ctx):
     log = m.lines()                         # the log keeps earlier boots; this one starts at the last attach
     log = log[max(i for i, x in enumerate(log) if x.get("what") == "attached"):]
     first = log[0]
-    ctx.check("the stub runs the stateful model", first.get("model") == "na-2015", first)
+    ctx.check("the stub runs the model of the profile's country", bool(m.region_model())
+              and first.get("model") == m.region_model(), {"want": m.region_model(), "attached": first})
     boot = [x for x in log if x["dir"] == "to-guest" and x["cmd"] == "8201"]
     ctx.check("the boot type went out with the firmware's six bytes", bool(boot) and len(boot[0]["payload"]) == 12,
               {"sent": boot[:1]})
