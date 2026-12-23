@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Head unit software | `DH.USA.SOP.10.031` (North America, 9.2-inch) is the one with a tested profile. [Other regions and versions](firmware.md#other-regions-and-versions) need their own. The 8-inch unit is a different product and is not supported |
+| Head unit software | `DH.USA.SOP.10.031` (North America, 9.2-inch) is the one the DevKit is developed on. [Regions](regions.md) lists the others that start, and how to add yours. The 8-inch unit is a different product and is not supported |
 | System | Linux with Python 3.9, QEMU 8 and e2fsprogs 1.47 or newer; Windows through WSL 2; macOS through a Linux virtual machine. [Set-up](getting-started.md) |
 | Computer | x86-64 with KVM for full speed. Without KVM, and on ARM, the emulator uses slower software emulation |
 | Languages | C. C++ is not available |
