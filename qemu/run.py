@@ -167,7 +167,11 @@ def cmdline(prof, stage, extra=()):
     # QEMU's direct-kernel loader rejects "vga=current", which only syslinux
     # understands. Direct boot keeps QEMU's text
     # mode instead, so every -kernel stage drops it; record this as a deviation.
-    words = [w for w in prof["factory_cmdline"].split() if w != "vga=current"]
+    # "lpj=" is the speed of the head unit's own 1.3 GHz processor. The guest runs on another
+    # one: on a 4.5 GHz host the kernel's delays were too short and the boot stopped at
+    # "IO-APIC + timer doesn't work!". Without it the kernel measures the speed itself.
+    words = [w for w in prof["factory_cmdline"].split()
+             if w != "vga=current" and not w.startswith("lpj=")]
     # Values the MICOM would have given the kernel micom driver (profile).
     words += ["micom.%s=%s" % kv for kv in sorted(prof.get("micom_params", {}).items())]
     for op in STAGES[stage] + list(extra):

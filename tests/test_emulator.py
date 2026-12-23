@@ -104,6 +104,17 @@ class QemuCommandTest(unittest.TestCase):
             self.assertTrue(c.startswith("socket,") and ",path=" + sdir in c, c)
         self.assertIn("model=OPENDH XFER", joined)
 
+    def test_kernel_measures_its_own_delay_loop(self):
+        # lpj= is the speed of the head unit's processor; on a faster host it stops the boot
+        eng = emulator.Engine()
+        for name in ("usa-sop-10.031", "kr-sop-10.065", "gcc-sop-014"):
+            prof = eng.prepare.load_profile(name)
+            self.assertIn("lpj=", prof["factory_cmdline"])
+            for stage in eng.run.STAGES:
+                words = eng.run.cmdline(prof, stage).split()
+                self.assertFalse([w for w in words if w.startswith("lpj=")], (name, stage))
+                self.assertIn("root=/dev/sda2", words)
+
     def test_compat_layers_are_named_and_default(self):
         eng = emulator.Engine()
         for name in eng.prepare.DEFAULT_COMPAT:
