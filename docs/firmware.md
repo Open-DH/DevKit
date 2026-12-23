@@ -14,8 +14,9 @@ They are raw partition images: no partition table, not compressed, not encrypted
 ## Where they come from
 
 - **An official update.** The software for your region is in the manufacturer's navigation update.
-  Its `boot` and `rootfs` images are encrypted and packed, so they do not work here as they are. The
-  DevKit has no tool to unpack them and gives no instructions for it.
+  `genesisctl firmware check` says whether a download is the right one and complete. Its `boot` and
+  `rootfs` images are encrypted and packed, so they do not work here as they are, and the DevKit does
+  not unpack them. [From an official update to the emulator](import.md) has every step.
 - **Your own head unit.** Images of its two partitions have the right form. Their hashes differ
   from the vendor's, because the unit has mounted them: [make a profile](regions.md#add-a-region)
   for them.
