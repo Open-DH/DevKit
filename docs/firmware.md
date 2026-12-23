@@ -9,9 +9,34 @@ cannot give you. You need three files from a compatible head unit's software:
 | `rootfs.raw` | an image of the read-only root partition (ext4) |
 | `vmlinuz` | the kernel file that `/boot` starts by default |
 
-They are raw partition images: no partition table, not compressed, not encrypted. A vendor
-update package is not in this form. This DevKit has no tool to unpack one, and does not
-include instructions for it.
+They are raw partition images: no partition table, not compressed, not encrypted.
+
+## Where they come from
+
+- **An official update.** The software for your region is in the manufacturer's navigation update.
+  Its `boot` and `rootfs` images are encrypted and packed, so they do not work here as they are. The
+  DevKit has no tool to unpack them and gives no instructions for it.
+- **Your own head unit.** Images of its two partitions have the right form. Their hashes differ
+  from the vendor's, because the unit has mounted them: [make a profile](regions.md#add-a-region)
+  for them.
+
+Use images that you have the right to use. Please do not ask for images, or offer them, in issues
+and pull requests.
+
+You do not need any for the [first part](getting-started.md#2-without-firmware) of the guide: the
+host tests, the compiler and building an app work without firmware.
+
+## The kernel file
+
+`vmlinuz` is inside `boot.raw`, which holds several. See which one starts by default, then copy it
+out. For `usa-sop-10.031`:
+
+```sh
+debugfs -R "cat /extlinux/extlinux.conf" boot.raw | grep -A1 "menu default"
+debugfs -R "dump /vmlinuz-2.6.37.6.10.8.DHAVN.7.65-1.1 vmlinuz" boot.raw
+```
+
+`debugfs` only reads the image, so its hash stays the same. On Debian it is `/sbin/debugfs`.
 
 ## Layout
 

@@ -30,9 +30,9 @@ program works in one.
   expect USB devices to behave the same without trying.
 - Start-up times are from one computer.
 
-Software for Europe, Russia, Canada and China has not been tried. The Middle Eastern system's
-`/etc/version.txt` also names `DH.EUR.SOP.10.014` and `DH.RUS.SOP.10.014`, so those systems may be
-close to it. Nobody has compared them.
+There are no profiles for Europe, Russia, Canada and China; you can add one as below. The Middle
+Eastern system's `/etc/version.txt` also names `DH.EUR.SOP.10.014` and `DH.RUS.SOP.10.014`, so its
+profile is a good starting point for those two.
 
 ## Add a region
 
@@ -49,7 +49,7 @@ export OPENDH_QEMU_ASSETS=IMG
     -o eur-sop-014.json
 ```
 
-Take `vmlinuz` from the boot image: the one its `extlinux` configuration starts by default.
+[Get `vmlinuz` from the boot image](firmware.md#the-kernel-file).
 
 The simulated vehicle controller answers with the same code, so this is the only place to set it.
 

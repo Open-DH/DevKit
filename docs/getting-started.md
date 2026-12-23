@@ -113,9 +113,6 @@ Checks that measure time can fail at that speed.
 
 ### Get the DevKit
 
-The repository is private, so sign in to GitHub first: install the package `gh` with `apt` or `dnf`,
-run `gh auth login` and let it set up Git.
-
 ```sh
 git clone https://github.com/Open-DH/DevKit.git
 cd DevKit

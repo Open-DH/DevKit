@@ -11,7 +11,7 @@ Start with `./genesisctl doctor`.
 | No window opens in WSL | In PowerShell: `wsl --update`, then `wsl --shutdown`, and open Ubuntu again. |
 | `genesisctl runs on Linux` | You started it in PowerShell or the macOS Terminal. Start it inside [WSL or the virtual machine](getting-started.md). |
 | `Cannot allocate memory` | Close something, or `emulator start --memory 1024`. |
-| The guest never becomes ready | `emulator stop`, then `start` again. It was seen once in testing, on a computer that had run out of memory. If it repeats: `emulator logs serial -n 60`, `emulator logs uish -n 60`. |
+| The guest never becomes ready | `emulator stop`, then `start` again. Check that the computer has 2 GB of free memory. If it repeats: `emulator logs serial -n 60`, `emulator logs uish -n 60`. |
 | A black screen after a shutdown scenario | Expected: the factory system went to sleep. `emulator stop`, then `start`. |
 | The app compiles but does not start | `emulator shell -c 'tail -30 /tmp/odh-test/hello.log'` with your app's name, and `sdk check` on the binary. |
 | `OPENDH_CC is not set` from `make` | `eval "$(./genesisctl sdk env)"`, or let `emulator run` build it. |
