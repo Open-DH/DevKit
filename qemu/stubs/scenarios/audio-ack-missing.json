@@ -1,0 +1,17 @@
+{
+ "name": "audio-ack-missing",
+ "summary": "The MICOM answers none of the first three mixing-channel requests",
+ "label": "SIMULATED",
+ "origin": "A made-up fault, never seen in a vehicle. The firmware stays silent this way for a channel it does not support, and while audio is not ready.",
+ "micom": {
+  "faults": [
+   {
+    "cmd": "8112",
+    "kind": "drop",
+    "times": 3
+   }
+  ]
+ },
+ "rules": [],
+ "events": []
+}

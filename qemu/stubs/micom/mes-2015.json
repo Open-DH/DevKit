@@ -1,0 +1,23 @@
+{
+ "name": "mes-2015",
+ "label": "SIMULATED",
+ "extends": "na-2015",
+ "applies_to": "2015 Genesis, Middle East, DH_Project_MES_SOP.210318.001",
+ "note": "Differences from na-2015: 0165 has a working handler, and the country byte. Everything else comes from na-2015: the audio channel handlers, gate, queue, dispatchers and reply builders have the same code, except one flag in channel 01 (as in Korea) and one condition in the source switch, neither of which the model describes. Nothing was seen in a Middle East car.",
+ "registers": {
+  "option": {
+   "value": "000400000000000000",
+   "what": "byte 1 = country variant, 4 = Middle East; others placeholder"
+  }
+ },
+ "commands": {
+  "0165": {
+   "kind": "act",
+   "what": "phone microphone control: moves the microphone gate",
+   "mic_from_byte": 0,
+   "min": 1,
+   "label": "STRONGLY SUPPORTED",
+   "evidence": "firmware (Middle East) 0004bf22: calls the gate function 00041c14 with 1 for 01, else 0"
+  }
+ }
+}

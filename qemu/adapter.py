@@ -67,7 +67,7 @@ def adapter_attach(sdir, fps=15, audio=True, idr_delay=0.0):
 
 adapter_detach = run.detach
 
-CONTROLS = ("status", "plug", "unplug", "host-ui", "mic-on", "mic-off", "nav-on", "nav-off", "voice-on", "voice-off")
+CONTROLS = ("status", "plug", "unplug", "host-ui", "mic-on", "mic-off", "nav-on", "nav-off", "voice-on", "voice-off", "duck", "unduck")
 
 
 def adapter_ctl(sdir, word):

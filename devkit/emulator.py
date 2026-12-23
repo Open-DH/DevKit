@@ -564,7 +564,7 @@ def cmd_home(args, eng):
 
 
 ADAPTER_ACTIONS = ("sim", "detach", "status", "plug", "unplug", "host-ui", "mic-on", "mic-off", "nav-on", "nav-off",
-                   "voice-on", "voice-off")
+                   "voice-on", "voice-off", "duck", "unduck")
 
 
 def cmd_adapter(args, eng):

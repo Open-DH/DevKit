@@ -11,7 +11,7 @@
 #   opendh-qemu-audio loop-load                      modprobe snd-aloop (card 5)
 #   opendh-qemu-audio roundtrip FILE.raw OUT.raw     capture FILE back from the loopback
 #   opendh-qemu-audio streams FILE.raw               two loopback streams at once
-#   opendh-qemu-audio mic FILE.raw                   play FILE into the loopback, looped;
+#   opendh-qemu-audio mic FILE.raw [RATE]            play FILE into the loopback, looped;
 #                                                    capture it from hw:OpenDHLoop,1
 #
 # Pushed by genesisctl emulator test --suite audio and genesisctl emulator audio.
@@ -153,7 +153,7 @@ def main(argv):
         # process group and off our stdout, so the caller returns at once.
         null = open("/dev/null", "r+")
         p = subprocess.Popen("while cat '%s'; do :; done | aplay -q -D hw:%d,0,0 -f S16_LE -c2 -r %d -t raw"
-                             % (argv[1], c, RATE), shell=True, stdin=null, stdout=null, stderr=null,
+                             % (argv[1], c, int(argv[2]) if len(argv) > 2 else RATE), shell=True, stdin=null, stdout=null, stderr=null,
                              preexec_fn=os.setsid)
         print("mic pid=%d capture=hw:%d,1,0" % (p.pid, c))
         return 0

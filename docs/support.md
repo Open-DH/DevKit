@@ -15,7 +15,7 @@
 |---|---|
 | Kernel, window manager, factory interface and its libraries | the real programs from your images |
 | Touch, knob, buttons | real drivers' names and codes, fed from your mouse, keyboard or commands |
-| Vehicle controller | **simulated**: replies that let the system start, and scenarios for ignition, reverse, driving and shutdown. The values are inferred, not measured |
+| Vehicle controller | **simulated**: the replies, audio channels and microphone gate of the North American 2015 firmware, and scenarios for ignition, reverse, driving and shutdown. Read from firmware; only a few values were seen in a car |
 | OpenGL ES | **simulated** by a slow software renderer, only when asked for |
 | Sound | **simulated** card: silent, to your speakers, or to a file. A recording can stand in for the microphone. The host's microphone is used only with `--audio host-mic` |
 | Phone-projection adapter | **simulated**, only when asked for: a scripted CPC200-CCPA with a test picture, tones and touch. Video is decoded in software |

@@ -1,4 +1,6 @@
 {
+ "model": "na-2015",
+ "model_note": "stubs/micom/na-2015.json answers first; the rules and defaults below cover requests it does not describe, and everything with --model none.",
  "note": "SIMULATED vehicle-controller replies, in hex. Command numbers, framing and reply lengths were learned by studying the factory software and by watching its requests in the emulator. Only requests seen in a tested boot are answered. Bytes without a stated meaning are placeholders.",
  "rules": [
   {

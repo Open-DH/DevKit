@@ -55,10 +55,38 @@ The same keys work in the window.
 | `lifecycle` | `conformance` without the button tests |
 | `all` | all of the above |
 
+`--suite-file tests/suites/micom_suite.py` checks the simulated vehicle controller through the factory's
+own D-Bus service.
+
 `--suite-file PATH.py` runs a suite kept in another repository ([suites.md](suites.md)).
 
 It starts a headless guest if none is running, and returns 0 only if nothing failed. Checks that
 were skipped are listed with their reason.
+
+## The simulated vehicle controller
+
+The head unit's factory software talks to a microcontroller, the MICOM, for power, sound and the
+microphone. `qemu/stubs/micom_model.py` plays it. It keeps state, so a request changes what later
+requests see:
+
+- **Mixing channels.** Only one voice channel is active at a time. A phone call takes the place of
+  voice recognition, and nobody tells the one who lost it.
+- **The microphone gate, the two mutes and the selected source** follow from the channels.
+- **A queue with times.** Answers come after the delays read from the firmware. A channel the
+  firmware does not support gets no answer.
+
+What a firmware does is data, in `qemu/stubs/micom/NAME.json`, and each entry says where it comes
+from: `na-2015`, `kor-2015` and `mes-2015`. The profile's country picks one; a country without its own
+gets only the fixed replies. To choose yourself, change `"model"` in a copy of
+`qemu/stubs/micom_rules.json` and start with `--rules FILE`. `"model": "none"` leaves only the fixed
+replies.
+
+`logs micom` shows each request, each answer, and why a request got none. Two scenarios spoil the
+audio answers: `audio-ack-missing` and `audio-ack-late`.
+
+**Everything here is simulated.** `mic_open` means that this firmware would open the gate, not that a
+microphone works. The tuner, volume steps, power management and vehicle signals are not modelled.
+Some reply values are placeholders and some answer times are estimates; the data files mark them.
 
 ## What it is made of
 

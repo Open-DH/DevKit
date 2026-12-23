@@ -320,7 +320,16 @@ class Session:
         return min(1.0, max(0.001, min(due) - now))
 
 
-CONTROLS = {"mic-on": lambda s: s.mic(True), "mic-off": lambda s: s.mic(False)}
+def _volume(level, seconds):
+    """The adapter's volume message for the media stream: 16 bytes, no sound data."""
+    def send(s):
+        s.send(AUDIO, struct.pack("<IfIf", STEREO_48K, level, MAIN, seconds))
+        s.log("volume", level=level, seconds=seconds)
+    return send
+
+
+CONTROLS = {"mic-on": lambda s: s.mic(True), "mic-off": lambda s: s.mic(False),
+            "duck": _volume(0.1, 0.5), "unduck": _volume(1.0, 0.5)}
 for _name in VOICES:
     CONTROLS[_name + "-on"] = lambda s, n=_name: s.voice(n, True)
     CONTROLS[_name + "-off"] = lambda s, n=_name: s.voice(n, False)
@@ -448,7 +457,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--sock", required=True, help="unix socket QEMU's usb-redir chardev connects to")
     ap.add_argument("--ctl", required=True, help="unix socket for plug, unplug, host-ui, mic-on, mic-off, nav-on, nav-off, "
-                    "voice-on, voice-off, status")
+                    "voice-on, voice-off, duck, unduck, status")
     ap.add_argument("--log", required=True, help="JSON lines of everything the host sent")
     ap.add_argument("--clips", required=True, help="directory for the generated clips")
     ap.add_argument("--fps", type=int, default=15)

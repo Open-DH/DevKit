@@ -20,6 +20,14 @@ A rules file is {"rules": [{"on": "0101", "reply": [["8101", "00"]]}],
 "defaults": [{"on": "0203", "reply": "8203", "len": 16}]}: hex command IDs and
 payloads ("echo" sends the request's payload back); a default answers with len zero bytes. Explicit rules win. Without a
 rules file the stub only listens.
+
+"model": "na-2015" in the rules file (or --model NAME) turns on the stateful model
+(micom_model.py): it answers what its firmware description covers, with the timing and
+state changes described there, and the rules cover the rest. A scenario's rules beat both.
+The log then has "model" lines that say what changed and why a request got no answer.
+Control words for it: "state" writes its state to the log; "fault 8112 drop [TIMES]",
+"fault 8112 delay TIMES SECONDS" and "fault 8112 truncate" spoil the next replies;
+"reset" starts the model again (after a guest snapshot was loaded, say).
 """
 import argparse
 import binascii
@@ -30,6 +38,8 @@ import socket
 import sys
 import time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import micom_model  # noqa: E402
 
 SCENARIOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scenarios")
 
@@ -85,7 +95,9 @@ class Stub:
         # events: {"at": seconds after attach, "cmd": "8390", "payload": "0001"}, or
         # {"after": "0191", "at": seconds after the guest first sends that command}.
         self.scenario = load_scenario(a.scenario) if getattr(a, "scenario", None) else None
-        self.timers = []
+        self.model = None
+        if getattr(a, "model", None) and not a.raw:
+            self.reset_model()
         if self.scenario:
             for r in self.scenario.get("rules", []):
                 self.rules[int(r["on"], 16)] = reply_list(r)
@@ -131,12 +143,43 @@ class Stub:
             for e in self.waiting.pop(cmd, []):
                 self.pending.append((time.time() + float(e.get("at", 0)), e))
             self.pending.sort(key=lambda x: x[0])
+            if self.model:
+                name = "%04x" % cmd
+                self.model.request(cmd, p, time.monotonic())
+                self.model_step()
+                if name in self.model.fw["commands"] and name not in self.model.overridden:
+                    continue
             for rcmd, rp in self.rules.get(cmd, []):
                 self.send(frame(rcmd, bytes(p) if rp is ECHO else rp), "rule %04x" % cmd)
+
+    def reset_model(self):
+        scenario = self.scenario or {}
+        self.model = micom_model.MicomModel(micom_model.load_firmware(self.a.model),
+                                            scenario.get("micom"))
+        self.model.overridden = {"%04x" % int(r["on"], 16) for r in scenario.get("rules", [])}
+        self.traced = 0
+
+    def model_step(self):
+        """Send what the model has due, then log what it did."""
+        for cmd, p, why in self.model.due(time.monotonic()):
+            self.send(frame(cmd, p), why)
+        for t in self.model.trace[self.traced:]:
+            self.record(dir="model", **{k: v for k, v in t.items() if k != "at"})
+        self.traced = len(self.model.trace)
 
     def on_ctl(self, line):
         words = line.split()
         if not words:
+            return
+        if words[0] in ("state", "fault", "reset"):
+            if not self.model:
+                raise ValueError("no MICOM model is running")
+            if words[0] == "state":
+                self.record(dir="state", state=self.model.state())
+            elif words[0] == "reset":
+                self.reset_model()
+            else:
+                self.model.fault(words[1], words[2], *words[3:])
             return
         if self.a.raw:
             self.send(binascii.unhexlify("".join(words)), "inject")
@@ -166,7 +209,8 @@ class Stub:
             ctl.listen(4)
         self.guest = self.connect()
         self.record(dir="event", what="attached", rules=len(self.rules),
-                    scenario=(self.scenario or {}).get("name"))
+                    scenario=(self.scenario or {}).get("name"),
+                    model=self.model.fw["name"] if self.model else None)
         t0 = time.time()
         self.pending = sorted([(t0 + float(e.get("at", 0)), e) for e in
                                (self.scenario or {}).get("events", [])
@@ -179,6 +223,11 @@ class Stub:
                 self.send(frame(int(e["cmd"], 16), binascii.unhexlify(e.get("payload", ""))),
                           "scenario %s" % e.get("what", e["cmd"]))
             wait = 1.0 if not self.pending else max(0.01, min(1.0, self.pending[0][0] - time.time()))
+            if self.model:
+                self.model_step()
+                due = self.model.next_due()
+                if due is not None:
+                    wait = max(0.0, min(wait, due - time.monotonic()))
             r, _, _ = select.select(socks, [], [], wait)
             for s in r:
                 if s is self.guest:
@@ -228,12 +277,20 @@ def main(argv=None):
     ap.add_argument("--log", help="JSON-lines log (default stdout)")
     ap.add_argument("--ctl", help="control socket for inject")
     ap.add_argument("--rules", help="JSON rules file (frame mode)")
+    ap.add_argument("--model", help="firmware description for the stateful model, or 'none' "
+                    "(default: the rules file's \"model\")")
     ap.add_argument("--scenario", help="vehicle scenario name or JSON path (frame mode)")
     ap.add_argument("--booted", action="store_true",
                     help="the guest is already up: run 'after' events from attach")
     ap.add_argument("--raw", action="store_true", help="byte stream, no framing")
     ap.add_argument("--wait", type=float, default=30, help="seconds to wait for the socket")
-    return Stub(ap.parse_args(argv)).run()
+    a = ap.parse_args(argv)
+    if a.model is None and a.rules:
+        with open(a.rules) as f:
+            a.model = json.load(f).get("model")
+    if a.model == "none":
+        a.model = None
+    return Stub(a).run()
 
 
 if __name__ == "__main__":

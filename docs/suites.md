@@ -69,6 +69,7 @@ sudo dnf install qemu-device-usb-redirect ffmpeg-free openh264      # Fedora
 | `host_ui()` | `host-ui` | the phone asks for the factory screen |
 | `mic(on)` | `mic-on`, `mic-off` | the phone asks for the microphone, as its assistant does |
 | `voice("nav", on)`, `voice("voice", on)` | `nav-on`, `voice-on`, ... | a second audio stream: 48 kHz stereo prompt, or 16 kHz mono speech |
+| `duck(on)` | `duck`, `unduck` | the adapter asks for low music (0.1) under a prompt, or for the normal level |
 | `status()` | `status` | `attached`, `streaming`, `clip`, `mic`, `voices`, and `counts` of what the app sent |
 | `events()` | | everything recorded since `attach`: one dict each, with `event`, `msg` and its fields |
 
@@ -81,3 +82,17 @@ Give the guest its default 2 GB for video: with `--memory 1024` a run can stall.
 - `gst-launch-0.10`, which runs a pipeline written for the hardware video decoder and overlay with
   the factory's software decoder and a plain window;
 - `~meego/.asoundrc`, which puts the shared PCMs `carplay` and `default` on the simulated card.
+
+## The simulated vehicle controller
+
+`devkit.micom.Micom(ctx)` reads what the simulated MICOM did and sends requests the way factory apps do:
+
+| | |
+|---|---|
+| `audio(cmd, a, b)` | a factory audio request over D-Bus: `audio(274, 2, 1)` opens mixing channel 2, `audio(272, 0x41, 0)` selects a source |
+| `mark()`, `frames(mark, "from-guest", "0112")` | frames since a mark, as `(time, command, payload)` |
+| `answered(mark, "8112", "0201")` | wait for one answer |
+| `state()` | open channels, `mic_open`, `main_muted`, `source`, registers |
+| `control("fault 8112 drop 1")` | lose, `delay` or `truncate` the next answers; `control("reset")` starts it again |
+
+[tests/suites/micom_suite.py](../tests/suites/micom_suite.py) is a complete example.

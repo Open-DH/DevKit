@@ -152,6 +152,10 @@ class SimCase(unittest.TestCase):
             self.s.voice(name, False)
             self.read_message()
         self.assertEqual(self.s.voices, {})
+        for word, level in (("duck", 0.1), ("unduck", 1.0)):      # a volume message has no sound data
+            sim.CONTROLS[word](self.s)
+            typ, body = self.read_message()
+            self.assertEqual((typ, body), (sim.AUDIO, struct.pack("<IfIf", sim.STEREO_48K, level, sim.MAIN, 0.5)))
 
     def test_access_units(self):
         self.assertEqual([i for _, i in sim.split_access_units(CLIP)], [True, False, False, True, False])

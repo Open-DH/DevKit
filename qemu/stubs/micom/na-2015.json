@@ -1,0 +1,1309 @@
+{
+ "name": "na-2015",
+ "label": "SIMULATED",
+ "applies_to": "2015 Genesis, North America, DH_Project_NA_SOP.210318.001",
+ "note": "What the MICOM of this car does with each request, for the simulator. 'firmware' plus an address is where we read it in our MICOM image, 'car' is what we saw on the bus of one US car, and 'label' is our confidence. The file has no code or data from the firmware beyond the reply values. Tuner, volume arithmetic, power management and vehicle signals are not modelled.",
+ "handled_not_modelled": [
+  "0117",
+  "0120",
+  "0121",
+  "0122",
+  "0123",
+  "0124",
+  "0125",
+  "0126",
+  "0127",
+  "0131",
+  "0132",
+  "0133",
+  "0134",
+  "0140",
+  "0141",
+  "0150",
+  "0151",
+  "0152",
+  "0154",
+  "0160",
+  "0161",
+  "0163",
+  "0164",
+  "0166",
+  "0167",
+  "0168",
+  "0169",
+  "016e",
+  "0170",
+  "0171",
+  "0180",
+  "0182",
+  "0183",
+  "0184",
+  "0185",
+  "0189",
+  "018a",
+  "018b",
+  "0191",
+  "0192",
+  "0193",
+  "0194",
+  "0198",
+  "0199",
+  "019b",
+  "019c",
+  "01ae",
+  "01af",
+  "01b0",
+  "01b1",
+  "0241",
+  "0242",
+  "0261",
+  "028a",
+  "028b"
+ ],
+ "handled_evidence": "firmware 0004ad12 (group 1, 73 commands) and 0004cb08 (group 2)",
+ "registers": {
+  "boot_status": {
+   "value": "01",
+   "what": "boot power status: 00 off, 01 on, 10 logic off, 11 logic on (0008b266; same coding in UIStateManagerDaemon)"
+  },
+  "boot_first": {
+   "value": "00",
+   "what": "first byte of 8201, meaning UNKNOWN"
+  },
+  "boot_last": {
+   "value": "0000",
+   "what": "last two bytes of 8201, meaning UNKNOWN"
+  },
+  "last_status": {
+   "value": "000000",
+   "what": "byte 0 stored by 0190; bytes 1-2 are 14 status flags (000918f4), byte 1 bit 3 = rear seat entertainment (DHAVN_WM sysinfo.cpp); others UNKNOWN"
+  },
+  "versions_a": {
+   "value": "0000000000000000",
+   "what": "module versions 0-3 (2 bytes each), placeholder"
+  },
+  "versions_b": {
+   "value": "00000000",
+   "what": "module versions, placeholder"
+  },
+  "option": {
+   "value": "000100000000000000",
+   "what": "byte 1 = country variant, 1 = North America (DHAVN_WM sysinfo.cpp); others placeholder"
+  },
+  "audio_setup": {
+   "value": "0a0a0a0a0a0000000000000000000000",
+   "what": "bass, mid, treble, balance, fader at centre 0a (reset values, 00055xxx); others placeholder 00"
+  },
+  "volumes": {
+   "value": "2d0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+   "what": "52 volume levels. Length and byte 0 seen in the car; the rest is a neutral made-up level"
+  },
+  "last_audio": {
+   "value": "0000000000000000",
+   "what": "the eight last audio modes the head unit stored with 0119"
+  },
+  "tmc": {
+   "value": "00000000",
+   "what": "placeholder"
+  },
+  "most": {
+   "value": "00000000000000000000000000",
+   "what": "placeholder"
+  },
+  "lcd": {
+   "value": "000000000000000000000000",
+   "what": "display settings, placeholder"
+  },
+  "rtc": {
+   "value": "00000000000000",
+   "what": "date and time, placeholder (car: replies have 7 bytes)"
+  },
+  "language": {
+   "value": "02",
+   "what": "value stored by 0197. 02 = the emulator's earlier default; wire coding UNKNOWN"
+  },
+  "setting": {
+   "value": "00",
+   "what": "value 0-2 stored by 019d"
+  },
+  "bt_mac": {
+   "value": "00000000",
+   "what": "stored by 019f"
+  },
+  "resets": {
+   "value": "000000000000",
+   "what": "three counters of resets by the watchdog"
+  },
+  "tag_a3": {
+   "value": "000000",
+   "what": "three bytes stored by 01a3"
+  },
+  "key_light": {
+   "value": "00000000",
+   "what": "four key light levels 0-0b, stored by 01a7"
+  },
+  "wipid": {
+   "value": "000000000000000000000000000000",
+   "what": "stored by 0172"
+  },
+  "tuner_fm1": {
+   "value": "222e",
+   "what": "FM frequency in 10 kHz steps; 87.50 MHz is the value after a reset of a North American unit (00080660)"
+  },
+  "tuner_fm2": {
+   "value": "222e",
+   "what": "as tuner_fm1"
+  },
+  "tuner_am": {
+   "value": "0212",
+   "what": "AM frequency in kHz; 530 after a reset (00080660)"
+  },
+  "blank_ae": {
+   "value": "00",
+   "what": "placeholder"
+  },
+  "rds": {
+   "value": "00",
+   "what": "placeholder"
+  }
+ },
+ "commands": {
+  "0110": {
+   "kind": "audio",
+   "what": "select the main source",
+   "min": 2,
+   "evidence": "car: 8110 repeats both bytes, about 110 ms after the previous audio answer; firmware 00057c9a",
+   "label": "PROVEN"
+  },
+  "0111": {
+   "kind": "none",
+   "what": "sub channel change: the handler is empty",
+   "evidence": "firmware 0004b16e is a bare return in every image checked",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0112": {
+   "kind": "audio",
+   "what": "mixing channel",
+   "min": 2,
+   "evidence": "car: channel 01 (158-182 ms) and 70; firmware 00054aec",
+   "label": "PROVEN"
+  },
+  "0113": {
+   "kind": "audio",
+   "what": "volume",
+   "min": 2,
+   "evidence": "firmware 0004b1a6: queued; volume arithmetic and 8310 are not modelled",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0114": {
+   "kind": "audio",
+   "what": "sound setup",
+   "min": 2,
+   "evidence": "firmware 000553a0",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0115": {
+   "kind": "audio",
+   "what": "beep",
+   "min": 1,
+   "evidence": "firmware 0004b212: queued, no reply; none seen in the car",
+   "label": "PROVEN"
+  },
+  "0116": {
+   "kind": "audio",
+   "what": "mute",
+   "min": 2,
+   "evidence": "firmware 0005a8fe, 0005aa24, 0005aab8: 8116 repeats both bytes",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0119": {
+   "kind": "act",
+   "what": "store the last audio list",
+   "evidence": "firmware 0004b288: 8 bytes, no reply",
+   "label": "STRONGLY SUPPORTED",
+   "store": {
+    "last_audio": [
+     0,
+     8,
+     0
+    ]
+   },
+   "min": 8
+  },
+  "0162": {
+   "kind": "act",
+   "what": "display adjust",
+   "evidence": "firmware 0004bc64: event 8397 repeats the six bytes; the register arithmetic is not modelled",
+   "label": "STRONGLY SUPPORTED",
+   "reply": [
+    "8397",
+    [
+     "request[0:6]"
+    ]
+   ],
+   "min": 6
+  },
+  "0165": {
+   "kind": "none",
+   "what": "phone microphone control: the handler is EMPTY in the 2015 North American images. Only mixing channels move the microphone gate here",
+   "evidence": "firmware 0004bf5e is a bare return (bytes 7f00) in DH and DH15MY NA; DH17MY NA, both Korean images and the Middle East image have a working one",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0172": {
+   "kind": "act",
+   "what": "store the WIPID",
+   "evidence": "firmware 0004c234: 15 bytes",
+   "label": "STRONGLY SUPPORTED",
+   "store": {
+    "wipid": [
+     0,
+     15,
+     0
+    ]
+   },
+   "min": 15
+  },
+  "0181": {
+   "kind": "none",
+   "what": "the handler is empty",
+   "evidence": "firmware 0004c2dc is a bare return in every image checked",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0190": {
+   "kind": "act",
+   "what": "store byte 0 of the last status, 0-3 only",
+   "evidence": "firmware 0004c422",
+   "label": "STRONGLY SUPPORTED",
+   "store": {
+    "last_status": [
+     0,
+     1,
+     0
+    ]
+   },
+   "min": 1,
+   "max": 3
+  },
+  "0195": {
+   "kind": "act",
+   "what": "write user EEPROM: address (2 bytes), length, data",
+   "memory": "write",
+   "min": 3,
+   "label": "STRONGLY SUPPORTED",
+   "evidence": "firmware 0004c736"
+  },
+  "0196": {
+   "kind": "act",
+   "what": "clear the SPI error counters",
+   "evidence": "firmware 0004c7b4; the counters stay zero here",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0197": {
+   "kind": "act",
+   "what": "store the language",
+   "evidence": "firmware 0004c7ce: no reply",
+   "label": "STRONGLY SUPPORTED",
+   "store": {
+    "language": [
+     0,
+     1,
+     0
+    ]
+   },
+   "min": 1
+  },
+  "019a": {
+   "kind": "act",
+   "what": "CPU alive: feeds the watchdog, never answered",
+   "evidence": "car: every 5.0 s, no reply; firmware 0004c8ae reloads the countdown to 5",
+   "label": "PROVEN",
+   "feeds_watchdog": true
+  },
+  "019d": {
+   "kind": "act",
+   "what": "store a setting, 0-2 only",
+   "evidence": "firmware 0004ca08",
+   "label": "STRONGLY SUPPORTED",
+   "store": {
+    "setting": [
+     0,
+     1,
+     0
+    ]
+   },
+   "min": 1,
+   "max": 2
+  },
+  "019e": {
+   "kind": "act",
+   "what": "software version: three bytes stored, 82a0 sent",
+   "evidence": "firmware 0004ca5c",
+   "label": "STRONGLY SUPPORTED",
+   "reply": [
+    "82a0",
+    [
+     "$resets"
+    ]
+   ],
+   "min": 3
+  },
+  "019f": {
+   "kind": "act",
+   "what": "store the Bluetooth address",
+   "evidence": "firmware 0004ca86: 4 bytes",
+   "label": "STRONGLY SUPPORTED",
+   "store": {
+    "bt_mac": [
+     0,
+     4,
+     0
+    ]
+   },
+   "min": 4
+  },
+  "01a0": {
+   "kind": "act",
+   "what": "clear the watchdog reset counters",
+   "evidence": "firmware 0004cab6",
+   "label": "STRONGLY SUPPORTED",
+   "fill": {
+    "resets": 0
+   }
+  },
+  "01a3": {
+   "kind": "act",
+   "what": "store a tagged value",
+   "evidence": "firmware 0004ea54: bytes 1-3",
+   "label": "STRONGLY SUPPORTED",
+   "store": {
+    "tag_a3": [
+     1,
+     4,
+     0
+    ]
+   },
+   "min": 4
+  },
+  "01a7": {
+   "kind": "act",
+   "what": "store the key light levels, at most 0b each",
+   "evidence": "firmware 0004eae2",
+   "label": "STRONGLY SUPPORTED",
+   "store": {
+    "key_light": [
+     0,
+     4,
+     0
+    ]
+   },
+   "limit": 11,
+   "min": 4
+  },
+  "0201": {
+   "kind": "ask",
+   "what": "boot type",
+   "reply": [
+    "8201",
+    [
+     "$boot_first",
+     "$boot_status",
+     "0000",
+     "$boot_last"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004cd72: 6 bytes. The sender 0004a74e stays silent until a frame with a valid checksum has arrived (0004a38c); any command does",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0202": {
+   "kind": "ask",
+   "what": "last status",
+   "reply": [
+    "8202",
+    [
+     "$last_status"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004cdfe: 3 bytes",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0203": {
+   "kind": "ask",
+   "what": "versions",
+   "reply": [
+    "8203",
+    [
+     "0601150312",
+     "$versions_a",
+     "000000",
+     "$versions_b",
+     "0000",
+     "13100005"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004ce4c: 26 bytes, constants as shown",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0204": {
+   "kind": "ask",
+   "what": "system options",
+   "reply": [
+    "8204",
+    [
+     "$option"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004cfe6: 9 bytes",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0205": {
+   "kind": "ask",
+   "what": "HD radio version",
+   "reply": [
+    "8205",
+    [
+     "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ]
+   ],
+   "ms": 100,
+   "evidence": "firmware 000634a4 asks the tuner; the 8205 send site has 64 bytes. Contents placeholder",
+   "label": "PLAUSIBLE"
+  },
+  "0206": {
+   "kind": "none",
+   "what": "amplifier version: this firmware has no handler, so the MICOM never answers",
+   "evidence": "firmware 0004cb08: not in the group 2 dispatcher",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0210": {
+   "kind": "ask",
+   "what": "sound setup",
+   "reply": [
+    "8210",
+    [
+     "$audio_setup"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004d1a8: 16 bytes",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0211": {
+   "kind": "ask",
+   "what": "volumes",
+   "reply": [
+    "8211",
+    [
+     "$volumes"
+    ]
+   ],
+   "ms": 25,
+   "evidence": "car: 52 bytes, 14-35 ms; firmware 0004d1cc",
+   "label": "PROVEN"
+  },
+  "0212": {
+   "kind": "ask",
+   "what": "last audio list",
+   "reply": [
+    "8212",
+    [
+     "$last_audio"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004d1f0: 8 bytes, the ones 0119 stored",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0220": {
+   "kind": "ask",
+   "what": "radio station: 1 FM1, 2 FM2, 3 AM, 0f FM1 and AM. A parked tuner on preset 0, no station name, no HD programme",
+   "reply_by_first_byte": {
+    "01": [
+     "8220",
+     [
+      "0100",
+      "$tuner_fm1",
+      "00000000000000000000000000ff"
+     ]
+    ],
+    "02": [
+     "8220",
+     [
+      "0200",
+      "$tuner_fm2",
+      "00000000000000000000000000ff"
+     ]
+    ],
+    "03": [
+     "8220",
+     [
+      "0300",
+      "$tuner_am",
+      "ff"
+     ]
+    ],
+    "0f": [
+     "8220",
+     [
+      "0100",
+      "$tuner_fm1",
+      "00000000000000000000000000ff",
+      "0300",
+      "$tuner_am",
+      "ff"
+     ]
+    ]
+   },
+   "min": 1,
+   "ms": 20,
+   "label": "STRONGLY SUPPORTED",
+   "evidence": "firmware 0007a4da: 18, 18, 5 and 23 bytes for region code 1; frequencies from 00080660. Not seen in the car yet"
+  },
+  "0221": {
+   "kind": "ask",
+   "what": "radio presets: 6 all banks, 2 the short list. The empty banks of a reset unit",
+   "reply_by_first_byte": {
+    "06": [
+     "8221",
+     [
+      "222effffffffffffffffffffffffffffffffffffffffffff",
+      "000000000000000000000000000000000000000000000000",
+      "0212ffffffffffffffffffffffffffffffffffffffffffff",
+      "000000000000000000000000000000000000000000000000",
+      "ffffffffffffffffffffffff",
+      "000000000000000000000000",
+      "ffffffffffffffffffffffff",
+      "0000000000"
+     ]
+    ],
+    "02": [
+     "8221",
+     [
+      "222effffffffffffffffffffffffffffffffffffffffffff",
+      "000000000000000000000000",
+      "0212ffffffffffffffffffffffffffffffffffffffffffff",
+      "000000000000000000000000000000000000000000000000000000000000",
+      "ffffffffffffffffffffffff",
+      "000000000000",
+      "ffffffffffffffffffffffff",
+      "00000000000000"
+     ]
+    ]
+   },
+   "min": 1,
+   "ms": 20,
+   "label": "STRONGLY SUPPORTED",
+   "evidence": "firmware 000793c2: 137 and 127 bytes for region code 1; reset banks from the tables at 5cd0 and 5d18. Bytes the firmware leaves unset are 00 here. Not seen in the car yet"
+  },
+  "0222": {
+   "kind": "none",
+   "what": "one radio preset: the MICOM answers this from its tuner state, which is not modelled; no reply is invented",
+   "evidence": "firmware group 2 dispatcher; reply builders 00079bc0, 00079836",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0223": {
+   "kind": "none",
+   "what": "all presets: the MICOM answers this from its tuner state, which is not modelled; no reply is invented",
+   "evidence": "firmware group 2 dispatcher; reply builders 00079bc0, 00079836",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0230": {
+   "kind": "ask",
+   "what": "RDS option",
+   "reply": [
+    "8230",
+    [
+     "$rds"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004d2cc: 1 byte",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0240": {
+   "kind": "ask",
+   "what": "TMC status",
+   "reply": [
+    "8240",
+    [
+     "$tmc"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004d2f8: 4 bytes",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0250": {
+   "kind": "ask",
+   "what": "HD radio on/off",
+   "reply": [
+    "8250",
+    [
+     "00"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 00061fa4: 1 byte, bit 0",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0251": {
+   "kind": "none",
+   "what": "HD radio status: the firmware sends events 8353 and others, no 8251",
+   "evidence": "firmware 0004d2aa, 00062a14: 8353, 8 bytes",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0260": {
+   "kind": "ask",
+   "what": "MOST version",
+   "reply": [
+    "8260",
+    [
+     "$most"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004d59c: 13 bytes",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0270": {
+   "kind": "ask",
+   "what": "WIPID",
+   "reply": [
+    "8270",
+    [
+     "$wipid"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004d6f2: 15 bytes, the ones 0172 stored",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0290": {
+   "kind": "ask",
+   "what": "display settings",
+   "reply": [
+    "8290",
+    [
+     "$lcd"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004d81e: 12 bytes",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0291": {
+   "kind": "ask",
+   "what": "date and time",
+   "reply": [
+    "8291",
+    [
+     "$rtc"
+    ]
+   ],
+   "ms": 20,
+   "evidence": "car: 7 bytes, 13-26 ms; firmware 00044df8",
+   "label": "PROVEN"
+  },
+  "0292": {
+   "kind": "ask",
+   "what": "SPI error counters",
+   "reply": [
+    "8292",
+    [
+     "000000000000"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004d940: three 16-bit counters, zero on a clean link",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0293": {
+   "kind": "ask",
+   "what": "language",
+   "reply": [
+    "8293",
+    [
+     "$language"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004da32: 1 byte, the one 0197 stored",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "0294": {
+   "kind": "act",
+   "what": "read user EEPROM: address (2 bytes), length",
+   "memory": "read",
+   "min": 3,
+   "ms": 20,
+   "label": "STRONGLY SUPPORTED",
+   "evidence": "firmware 0004d9d2 and the sender of 8294: the three request bytes, then the data. Never-written bytes are 00 here, placeholder"
+  },
+  "0295": {
+   "kind": "none",
+   "what": "no handler, never answered",
+   "evidence": "firmware 0004cb08: not in the group 2 dispatcher",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "029d": {
+   "kind": "ask",
+   "what": "setting value",
+   "reply": [
+    "829d",
+    [
+     "$setting",
+     "00"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004da5e: 2 bytes",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "029f": {
+   "kind": "ask",
+   "what": "Bluetooth address",
+   "reply": [
+    "829f",
+    [
+     "$bt_mac"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004da94: 4 bytes, the ones 019f stored",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "02a0": {
+   "kind": "ask",
+   "what": "watchdog reset counters",
+   "reply": [
+    "82a0",
+    [
+     "$resets"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004dab6: 6 bytes",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "02a3": {
+   "kind": "ask",
+   "what": "tagged value",
+   "reply": [
+    "82a3",
+    [
+     "request[0:1]",
+     "$tag_a3"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004db48: echoes the request byte, then three stored bytes",
+   "label": "STRONGLY SUPPORTED",
+   "min": 1
+  },
+  "02a7": {
+   "kind": "ask",
+   "what": "day or night, four key light levels",
+   "reply": [
+    "82a7",
+    [
+     "00",
+     "$key_light"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004dbdc: 5 bytes",
+   "label": "STRONGLY SUPPORTED"
+  },
+  "02ae": {
+   "kind": "ask",
+   "what": "one display byte",
+   "reply": [
+    "82ae",
+    [
+     "$blank_ae"
+    ]
+   ],
+   "ms": 10,
+   "evidence": "firmware 0004dc50: 1 byte",
+   "label": "STRONGLY SUPPORTED"
+  }
+ },
+ "audio": {
+  "queue": 49,
+  "queue_evidence": "firmware 00053e4c: 50-entry ring; requests are dropped without an answer while audio is not ready",
+  "hold_source": [
+   "15",
+   "01",
+   "50",
+   "2a",
+   "02",
+   "08",
+   "20",
+   "03",
+   "04",
+   "05",
+   "06",
+   "07",
+   "30",
+   "31",
+   "34",
+   "32",
+   "33",
+   "35",
+   "71"
+  ],
+  "hold_source_evidence": "firmware 00053fd0: with one of these open a source change takes the short path 0x1f, which leaves the microphone gate alone",
+  "ms": {
+   "source": {
+    "ack": 100,
+    "ack_held": 10,
+    "busy": 600
+   },
+   "nav": {
+    "on": 130,
+    "on_busy": 230,
+    "off": 100,
+    "off_busy": 100
+   },
+   "voice": {
+    "on": 150,
+    "on_busy": 250,
+    "off": 150,
+    "off_busy": 150
+   },
+   "phone": {
+    "on": 400,
+    "on_busy": 500,
+    "off": 200,
+    "off_busy": 200
+   },
+   "alert": {
+    "on": 400,
+    "on_busy": 500,
+    "off": 100,
+    "off_busy": 100
+   }
+  },
+  "ms_evidence": "Firmware ticks of 10 ms. voice and source.ack match car (158-182 ms, about 110 ms after the previous answer). nav and phone come from the tick counts; source.busy and alert are estimates.",
+  "setup_limits": {
+   "00": 20,
+   "01": 20,
+   "02": 20,
+   "03": 20,
+   "04": 20,
+   "06": 1,
+   "07": 1,
+   "08": 1,
+   "09": 2,
+   "0a": 1
+  },
+  "setup_events": [
+   "09"
+  ],
+  "setup_evidence": "firmware 000553a0; setting 05 (values 40, 80, c0) and 0b up are left out",
+  "mute_targets": {
+   "00": 10,
+   "01": 10,
+   "02": 10,
+   "03": 10,
+   "04": 10,
+   "05": 120,
+   "06": 10,
+   "07": 10
+  },
+  "channels": {
+   "00": {
+    "clears": [],
+    "mic": {
+     "on": null,
+     "off": null
+    },
+    "mix_input": true,
+    "mutes_main": false,
+    "ms": "nav",
+    "evidence": "firmware 0005880c"
+   },
+   "01": {
+    "clears": [
+     "00",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07",
+     "08",
+     "20",
+     "2a"
+    ],
+    "mic": {
+     "on": 1,
+     "off": 0
+    },
+    "mix_input": true,
+    "mutes_main": true,
+    "ms": "voice",
+    "evidence": "firmware 00058daa; car"
+   },
+   "02": {
+    "clears": [
+     "01",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07",
+     "08",
+     "20",
+     "2a",
+     "50"
+    ],
+    "mic": {
+     "on": 1,
+     "off": 0
+    },
+    "mix_input": false,
+    "mutes_main": true,
+    "ms": "phone",
+    "evidence": "firmware 00059322",
+    "off_only_answers_while": [
+     "04",
+     "05",
+     "06"
+    ]
+   },
+   "03": {
+    "clears": [
+     "01",
+     "02",
+     "04",
+     "05",
+     "06",
+     "07",
+     "08",
+     "20",
+     "2a",
+     "50"
+    ],
+    "mic": {
+     "on": null,
+     "off": null
+    },
+    "mix_input": false,
+    "mutes_main": true,
+    "ms": "phone",
+    "evidence": "firmware 00054aec",
+    "off_only_answers_while": [
+     "06"
+    ]
+   },
+   "04": {
+    "clears": [
+     "01",
+     "02",
+     "03",
+     "05",
+     "06",
+     "07",
+     "08",
+     "20",
+     "2a",
+     "50"
+    ],
+    "mic": {
+     "on": 0,
+     "off": 0
+    },
+    "mix_input": false,
+    "mutes_main": true,
+    "ms": "phone",
+    "evidence": "firmware 00059a94",
+    "off_only_answers_while": [
+     "02",
+     "03",
+     "08",
+     "20"
+    ]
+   },
+   "05": {
+    "clears": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "06",
+     "07",
+     "08",
+     "20",
+     "2a",
+     "50"
+    ],
+    "mic": {
+     "on": 0,
+     "off": 0
+    },
+    "mix_input": false,
+    "mutes_main": true,
+    "ms": "phone",
+    "evidence": "firmware 00059dee",
+    "off_only_answers_while": [
+     "02",
+     "03",
+     "08",
+     "20"
+    ]
+   },
+   "06": {
+    "clears": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "07",
+     "08",
+     "20",
+     "2a",
+     "50"
+    ],
+    "mic": {
+     "on": null,
+     "off": null
+    },
+    "mix_input": false,
+    "mutes_main": true,
+    "ms": "phone",
+    "evidence": "firmware 00054aec",
+    "off_only_answers_while": [
+     "03"
+    ]
+   },
+   "07": {
+    "clears": [
+     "00",
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "08",
+     "20",
+     "2a",
+     "50"
+    ],
+    "mic": {
+     "on": 0,
+     "off": 0
+    },
+    "mix_input": false,
+    "mutes_main": true,
+    "ms": "phone",
+    "evidence": "firmware 00059c82"
+   },
+   "08": {
+    "clears": [
+     "00",
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07",
+     "20",
+     "2a",
+     "50"
+    ],
+    "mic": {
+     "on": 1,
+     "off": 0
+    },
+    "mix_input": false,
+    "mutes_main": true,
+    "ms": "phone",
+    "evidence": "firmware 0005951a",
+    "off_only_answers_while": [
+     "04",
+     "05",
+     "06"
+    ]
+   },
+   "15": {
+    "clears": [],
+    "mic": {
+     "on": null,
+     "off": null
+    },
+    "mix_input": true,
+    "mutes_main": false,
+    "ms": "nav",
+    "evidence": "firmware 0005880c"
+   },
+   "20": {
+    "clears": [
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07",
+     "08",
+     "2a",
+     "50"
+    ],
+    "mic": {
+     "on": 1,
+     "off": 0
+    },
+    "mix_input": false,
+    "mutes_main": true,
+    "ms": "phone",
+    "evidence": "firmware 00059898",
+    "off_only_answers_while": [
+     "04",
+     "05",
+     "06"
+    ]
+   },
+   "2a": {
+    "clears": [
+     "00",
+     "01",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07",
+     "08",
+     "20",
+     "50"
+    ],
+    "mic": {
+     "on": 1,
+     "off": 0
+    },
+    "mix_input": true,
+    "mutes_main": true,
+    "ms": "voice",
+    "evidence": "firmware 00059130"
+   },
+   "30": {
+    "clears": [],
+    "mic": {
+     "on": 0,
+     "off": null
+    },
+    "mix_input": false,
+    "mutes_main": true,
+    "ms": "alert",
+    "evidence": "firmware 0005a154"
+   },
+   "31": {
+    "clears": [],
+    "mic": {
+     "on": 0,
+     "off": null
+    },
+    "mix_input": false,
+    "mutes_main": true,
+    "ms": "alert",
+    "evidence": "firmware 0005a154"
+   },
+   "32": {
+    "clears": [],
+    "mic": {
+     "on": 0,
+     "off": null
+    },
+    "mix_input": true,
+    "mutes_main": true,
+    "ms": "alert",
+    "evidence": "firmware 0005a154"
+   },
+   "33": {
+    "clears": [],
+    "mic": {
+     "on": 0,
+     "off": null
+    },
+    "mix_input": true,
+    "mutes_main": true,
+    "ms": "alert",
+    "evidence": "firmware 0005a154"
+   },
+   "34": {
+    "clears": [],
+    "mic": {
+     "on": 0,
+     "off": null
+    },
+    "mix_input": false,
+    "mutes_main": true,
+    "ms": "alert",
+    "evidence": "firmware 0005a154"
+   },
+   "35": {
+    "clears": [],
+    "mic": {
+     "on": 0,
+     "off": null
+    },
+    "mix_input": true,
+    "mutes_main": true,
+    "ms": "alert",
+    "evidence": "firmware 0005a154"
+   },
+   "50": {
+    "clears": [
+     "00",
+     "02",
+     "03",
+     "04",
+     "05",
+     "06",
+     "07",
+     "08",
+     "20",
+     "2a"
+    ],
+    "mic": {
+     "on": 1,
+     "off": 0
+    },
+    "mix_input": true,
+    "mutes_main": true,
+    "ms": "voice",
+    "evidence": "firmware 00058fca"
+   },
+   "70": {
+    "clears": [],
+    "mic": {
+     "on": null,
+     "off": null
+    },
+    "mix_input": true,
+    "mutes_main": false,
+    "ms": "nav",
+    "evidence": "firmware 00058aa8; car"
+   },
+   "71": {
+    "clears": [],
+    "mic": {
+     "on": 0,
+     "off": null
+    },
+    "mix_input": true,
+    "mutes_main": true,
+    "ms": "alert",
+    "evidence": "firmware 0005a154"
+   }
+  },
+  "channels_evidence": "firmware 00054aec and the handler named at each channel"
+ }
+}

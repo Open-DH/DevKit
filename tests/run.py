@@ -16,7 +16,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.dirname(HERE), HERE]
-HOST = ["test_cli", "test_emulator", "test_sdk", "test_cpc200_sim", "test_suites"]
+HOST = ["test_cli", "test_emulator", "test_sdk", "test_cpc200_sim", "test_suites", "test_micom_model"]
 SDK = ["test_build"]
 
 

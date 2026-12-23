@@ -84,6 +84,10 @@ class Adapter(object):
             raise ValueError("kind is \"nav\" or \"voice\"")
         return self._ctl("%s-%s" % (kind, "on" if on else "off"))
 
+    def duck(self, on):
+        """The adapter asks for low music (0.1) under a prompt, or for the normal level again."""
+        return self._ctl("duck" if on else "unduck")
+
     def events(self):
         """Everything recorded since attach(), oldest first."""
         return self._a.adapter_events(self._sdir)

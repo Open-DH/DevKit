@@ -1,0 +1,23 @@
+{
+ "name": "kor-2015",
+ "label": "SIMULATED",
+ "extends": "na-2015",
+ "applies_to": "2015 Genesis, Korea, DH_Project_KOR_SOP.210318.001",
+ "note": "Differences from na-2015: 0165 has a working handler, and the country byte. Everything else comes from na-2015: in the Korean image the audio channel handlers, the queue, the dispatchers and the reply builders have the same code.",
+ "registers": {
+  "option": {
+   "value": "000000000000000000",
+   "what": "byte 1 = country variant, 0 = Korea; others placeholder"
+  }
+ },
+ "commands": {
+  "0165": {
+   "kind": "act",
+   "what": "phone microphone control: moves the microphone gate",
+   "mic_from_byte": 0,
+   "min": 1,
+   "label": "STRONGLY SUPPORTED",
+   "evidence": "firmware (Korea) 0004bfd4: calls the gate function 00041c14 with 1 for 01, else 0; DH15MY KOR has the same code"
+  }
+ }
+}

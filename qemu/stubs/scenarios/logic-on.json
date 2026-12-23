@@ -4,16 +4,10 @@
  "label": "SIMULATED (inferred)",
  "origin": "Command numbers, framing and reply lengths were learned by studying the factory software and by watching its requests in the emulator. The events and their order are our reading of how it reacts; they were not measured in a vehicle.",
  "events": [],
- "rules": [
-  {
-   "on": "0201",
-   "reply": [
-    [
-     "8201",
-     "00110000"
-    ]
-   ],
-   "what": "power state request"
+ "rules": [],
+ "micom": {
+  "registers": {
+   "boot_status": "11"
   }
- ]
+ }
 }

@@ -126,7 +126,7 @@ class Running(unittest.TestCase):
         names = set(re.findall(r"`(\w+)", cells))
         self.assertGreater(len(names), 20)
         self.assertEqual([n for n in sorted(names) if not hasattr(ctx, n)], [])
-        for name in ("attach", "detach", "plug", "unplug", "host_ui", "mic", "voice", "status", "events"):
+        for name in ("attach", "detach", "plug", "unplug", "host_ui", "mic", "voice", "duck", "status", "events"):
             self.assertIn(name, text)
             self.assertTrue(callable(getattr(es.Adapter, name)))
 
