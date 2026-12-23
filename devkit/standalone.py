@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 OpenDH Contributors
 # SPDX-License-Identifier: Apache-2.0
-"""genesisctl for the emulator-only DevKit: doctor, profile, sdk, app, emulator.
+"""genesisctl for the emulator-only DevKit: doctor, firmware, profile, sdk, app, emulator.
 
 Everything runs on this computer. There is no transport to a head unit in this program,
 so no option can select one.
@@ -13,7 +13,7 @@ import shutil
 import subprocess
 import sys
 
-from . import __version__, emulator, sdk
+from . import __version__, emulator, sdk, update
 from .errors import DevkitError, EXIT_CONFIG, EXIT_GENERIC, EXIT_OK, EXIT_USAGE
 from .output import emit_json, write
 from .paths import KIT, QEMU_DIR, ROOT
@@ -252,6 +252,12 @@ def profile_new(args, prep, js):
     return EXIT_OK
 
 
+def cmd_firmware(args):
+    if args.firmware_command != "check":
+        raise DevkitError("usage", "genesisctl firmware check FOLDER", hint="docs/import.md", exit_code=EXIT_USAGE)
+    return update.cmd_check(args, [_profile(f[:-5]) for f in sorted(os.listdir(PROFILES)) if f.endswith(".json")])
+
+
 # ---------------------------------------------------------------- apps
 
 def cmd_app(args):
@@ -285,6 +291,7 @@ def build_parser():
     p.add_argument("--profile", default=DEFAULT_PROFILE)
     p.add_argument("--asset-root", default=None)
     p.set_defaults(run=cmd_doctor)
+    update.add_parser(sub, common).set_defaults(run=cmd_firmware)
     p = sub.add_parser("profile", parents=[common], help="firmware profiles: list, show, check your images, new")
     p.set_defaults(run=cmd_profile)
     s = p.add_subparsers(dest="profile_command")

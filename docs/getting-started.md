@@ -144,7 +144,8 @@ and window manager.
 
 ## 3. With firmware images
 
-Put the images in place as [firmware.md](firmware.md) describes, then:
+[From an official update to the emulator](import.md) says how to get them. Put the images in place as
+[firmware.md](firmware.md) describes, then:
 
 ```sh
 export OPENDH_QEMU_ASSETS=/path/to/your/images

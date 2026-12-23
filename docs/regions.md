@@ -37,7 +37,7 @@ profile is a good starting point for those two.
 ## Add a region
 
 You need the three raw images of one complete version: see [firmware images](firmware.md). The
-DevKit cannot make them from an update package. Example for a system called `eur-sop-014`, with
+DevKit does not make them from an update package; [the import guide](import.md) says how to get there. Example for a system called `eur-sop-014`, with
 the files in `IMG/eur-sop-014/`:
 
 **1. Make the profile**, with the country code of your region:

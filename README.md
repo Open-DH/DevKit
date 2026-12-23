@@ -39,6 +39,7 @@ python3 tests/run.py --sdk          # builds the sample and checks that it fits 
 ## Then with your firmware images
 
 ```sh
+./genesisctl firmware check /path/to/the/update      # the right download, and complete? see docs/import.md
 export OPENDH_QEMU_ASSETS=/path/to/your/images      # see docs/firmware.md
 ./genesisctl profile check                          # are they the images this DevKit knows?
 ./genesisctl emulator prepare                       # builds a disk from copies; your files stay as they are
@@ -55,6 +56,7 @@ Edit `opendh_apps/hello/src/main.c` and repeat `emulator run hello`: the guest k
 | | |
 |---|---|
 | [Getting started](docs/getting-started.md) | Ubuntu, Debian, Fedora, Windows and Mac, then both paths above, step by step |
+| [From an official update to the emulator](docs/import.md) | download the update for your region, check that it is complete, get the images |
 | [Firmware images](docs/firmware.md) | which files you need, how they are checked, other regions |
 | [Your first app](docs/first-app.md) | change the sample, make your own, test it |
 | [Emulator](docs/emulator.md) | every command, keys, scenarios, snapshots, reset |
