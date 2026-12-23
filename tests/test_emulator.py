@@ -24,6 +24,7 @@ import time
 import types
 import unittest
 import wave
+from unittest import mock
 
 from devkit import emulator, emulator_bench, emulator_dx as dx, emulator_test as et, standalone
 from devkit.errors import DevkitError, EXIT_OFFLINE
@@ -128,6 +129,18 @@ class RegionRules(unittest.TestCase):
             prof = self.eng.prepare.load_profile(name)
             self.assertEqual(prof["micom_params"]["country"], want)
             self.assertEqual(self.country(prof), ["8204", "00%02x00000000000000" % want])
+
+    def test_a_model_follows_the_country(self):
+        with tempfile.TemporaryDirectory() as d:
+            stock = os.path.join(d, "stock.json")
+            with open(self.eng.run.DEFAULT_RULES) as f:
+                doc = dict(json.load(f), model="na-2015")
+            with open(stock, "w") as f:
+                json.dump(doc, f)
+            with mock.patch.object(self.eng.run, "DEFAULT_RULES", stock):
+                for country, want in ((0, "kor-2015"), (4, "mes-2015"), (5, None)):
+                    with open(self.eng.run.region_rules({"micom_params": {"country": country}}, d, stock)) as f:
+                        self.assertEqual(json.load(f)["model"], want)
 
     def test_your_own_rules_are_used_as_they_are(self):
         prof = self.eng.prepare.load_profile("gcc-sop-014")

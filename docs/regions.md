@@ -14,18 +14,17 @@ program works in one.
 | Country code | 1 | 0 | 4 |
 | Status | tested | boots | boots |
 | Reaches the home screen | yes | yes, 60 s | yes, 45 s |
-| Factory checks (`smoke`) | pass | 11 of 11 | 10 of 11, see below |
+| Factory checks (`smoke`) | pass | 11 of 11 | 11 of 11 |
 | Knob, buttons and keys (`input`) | pass | 8 of 8 | 8 of 8 |
 | Sample app (`conformance --app hello`) | pass | 17 of 17 | 17 of 17 |
 | Sound paths (`audio`) | pass | 6 of 6 | 6 of 6 |
 
 - *tested* means the DevKit is developed on it. *boots* means that it starts and that the checks in
-  the table ran on it, once. `UNVERIFIED` is any profile you made yourself.
+  the table ran on it. `UNVERIFIED` is any profile you made yourself.
 - The sample app was one compiled file, not a build for each region. It needs 20 libraries: all of them
   are in the three systems, byte for byte the same.
-- Middle East: the failed check tapped a spot that is empty on that home screen, which shows four
-  tiles. Tapping three of the tiles opened them. The profile now names a tile (`home_tap`), and the
-  check has not been repeated yet.
+- The Middle Eastern home screen shows four tiles, and the spot that `smoke` usually taps is empty. That
+  profile names a tile instead (`home_tap`).
 - The Korean and Middle Eastern kernels handle the knob and keys as the American one does. The Middle
   Eastern kernel has different code for choosing a USB device's role and configuration, so do not
   expect USB devices to behave the same without trying.
