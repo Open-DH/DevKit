@@ -82,3 +82,5 @@ These licenses cover this repository only. They give no right to any firmware, f
 image you use with it. Material from others: [third-party notices](THIRD_PARTY_NOTICES.md).
 
 OpenDH is not affiliated with or endorsed by Hyundai, Genesis or LG.
+
+Created and maintained by [Adnan Oudeh](https://github.com/add99o).
