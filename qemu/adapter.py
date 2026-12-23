@@ -15,7 +15,7 @@ sys.path.insert(0, HERE)
 import run  # noqa: E402
 
 ADAPTER_SIM = os.path.join(HERE, "stubs", "cpc200_sim.py")
-HINT = "install QEMU's usb-redir device (Fedora: qemu-device-usb-redirect)"
+HINT = "install QEMU's usb-redir device (Debian, Ubuntu: qemu-system-x86; Fedora: qemu-device-usb-redirect)"
 
 
 def adapter_paths(sdir):

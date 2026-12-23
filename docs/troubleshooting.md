@@ -6,8 +6,10 @@ Start with `./genesisctl doctor`.
 |---|---|
 | `emulator_not_running` (exit code 7) | `./genesisctl emulator start --wait 300`. The DevKit never tries another device instead. |
 | `profile check` says `mismatch` | These are not the images the profile describes. [firmware.md](firmware.md) explains the hashes and how to make a profile for others. |
-| `Could not access KVM kernel module` or a very slow guest | Enable virtualization in the firmware setup of your computer and give yourself access to `/dev/kvm`. |
-| QEMU says `gtk` is not available | `sudo dnf install qemu-ui-gtk`, or `emulator start --headless`. |
+| `Could not access KVM kernel module` or a very slow guest | Set up [KVM](getting-started.md#kvm). In a virtual machine on a Mac there is none: use `start --wait 1800`. |
+| QEMU says `gtk` is not available | Install `qemu-system-gui` (Ubuntu, Debian) or `qemu-ui-gtk` (Fedora), or use `emulator start --headless`. |
+| No window opens in WSL | In PowerShell: `wsl --update`, then `wsl --shutdown`, and open Ubuntu again. |
+| `genesisctl runs on Linux` | You started it in PowerShell or the macOS Terminal. Start it inside [WSL or the virtual machine](getting-started.md). |
 | `Cannot allocate memory` | Close something, or `emulator start --memory 1024`. |
 | The guest never becomes ready | `emulator stop`, then `start` again. It was seen once in testing, on a computer that had run out of memory. If it repeats: `emulator logs serial -n 60`, `emulator logs uish -n 60`. |
 | A black screen after a shutdown scenario | Expected: the factory system went to sleep. `emulator stop`, then `start`. |

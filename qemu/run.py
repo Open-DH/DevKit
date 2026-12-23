@@ -203,7 +203,8 @@ def qemu_binary():
 
 
 def kvm_usable():
-    return os.access("/dev/kvm", os.R_OK | os.W_OK)
+    # An ARM computer can have /dev/kvm too, but not for an x86 guest.
+    return os.uname().machine in ("x86_64", "i686") and os.access("/dev/kvm", os.R_OK | os.W_OK)
 
 
 def build_command(prof, inputs, sdir, stage="verbose", headless=False, accel=None,
@@ -399,7 +400,7 @@ def cmd_start(args):
         raise GuestError("guest already running (pid %d)" % running_pid(sdir))
     if not qemu_binary():
         raise GuestError("qemu-system-i386 is not installed "
-                         "(Fedora: sudo dnf install qemu-system-x86 qemu-img)")
+                         "(Debian, Ubuntu: qemu-system-x86 qemu-utils; Fedora: qemu-system-x86 qemu-img)")
     if not os.path.exists(p["overlay"]):
         prepare.make_overlay(sdir)
     if not os.path.exists(p["xfer"]):
