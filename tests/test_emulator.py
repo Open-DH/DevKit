@@ -515,6 +515,43 @@ class BootGateTest(unittest.TestCase):
         self.assertTrue(prep.GATE_LINE.split(":")[2] == "wait")
         self.assertIn("boot-gate", prep.DEFAULT_COMPAT)
 
+    def test_shell_on_the_first_serial_port_starts_after_the_gate(self):
+        prep = emulator.Engine().prepare
+        text = "id:5:initdefault:\nx:5:respawn:/usr/sbin/uxlaunch\n"
+        for name in prep.DEFAULT_COMPAT:
+            spec = prep.COMPAT_PATCHES[name]
+            fn = spec["fn"] if spec.get("path") == "/etc/inittab" else \
+                spec["then"][1] if spec.get("then", ("",))[0] == "/etc/inittab" else None
+            text = fn(text) if fn else text
+        lines = text.splitlines()
+        self.assertLess(lines.index(prep.GATE_LINE), lines.index(prep.SERIAL_SHELL_LINE))
+
+    def test_gate_waits_until_every_serial_port_is_the_final_one(self):
+        gate = load("odh_qemu_gate", "guest", "opendh-qemu-gate.py")
+        with tempfile.TemporaryDirectory() as d:
+            pnp, tty = os.path.join(d, "pnp"), os.path.join(d, "tty")
+            for name, ident in (("00:08", "PNP0501"), ("00:09", "PNP0501"), ("00:01", "PNP0103")):
+                os.makedirs(os.path.join(pnp, name))
+                with open(os.path.join(pnp, name, "id"), "w") as f:
+                    f.write(ident + "\n")
+            os.makedirs(os.path.join(d, "serial8250"))
+            for n in ("ttyS0", "ttyS1"):
+                os.makedirs(os.path.join(tty, n))
+                os.symlink(os.path.join(d, "serial8250"), os.path.join(tty, n, "device"))
+            real = gate.pnp_ports, gate.final_ports
+            commands = []
+            gate.pnp_ports, gate.final_ports = lambda: real[0](pnp), lambda: real[1](tty)
+            with mock.patch.object(gate.os, "system", commands.append):
+                self.assertEqual(gate.pnp_ports(), ["00:08", "00:09"])
+                self.assertFalse(gate.wait_for_serial(0.2))
+                self.assertFalse([c for c in commands if "settle" in c])
+                for n, port in (("ttyS0", "00:08"), ("ttyS1", "00:09")):
+                    self.assertFalse(gate.wait_for_serial(0))
+                    os.unlink(os.path.join(tty, n, "device"))
+                    os.symlink(os.path.join(pnp, port), os.path.join(tty, n, "device"))
+                self.assertTrue(gate.wait_for_serial(0))
+                self.assertIn("settle", commands[-1])
+
     def test_inittab_without_uxlaunch_is_an_error(self):
         prep = emulator.Engine().prepare
         with self.assertRaises(RuntimeError):
@@ -524,6 +561,60 @@ class BootGateTest(unittest.TestCase):
         rules = emulator.Engine().prepare.UART_RULES
         self.assertIn('PROGRAM=="/bin/grep -q opendh.micom=uart /proc/cmdline", SYMLINK+="micom"', rules)
         self.assertIn('KERNEL=="ttyUSB0", SYMLINK+="micom"', rules)
+
+
+class ReadyTest(unittest.TestCase):
+    HOME = ["UIStateManagerDaemon", "AppStandBy", "AppHomeMenu"]
+
+    def ready(self, polls, window=None, seconds=30):
+        """_wait_ready against a guest that answers with these polls, then repeats the last."""
+        clock, left, asked = [0.0], list(polls), []
+
+        def health(eng, sdir, timeout):
+            clock[0] += 5
+            answer = left.pop(0) if len(left) > 1 else left[0]
+            if isinstance(answer, Exception):
+                raise answer
+            pid, apps, power = answer
+            return {"uptime_s": clock[0], "uish_pid": pid, "apps": apps, "boot_power": power}
+
+        def start_window(eng, sdir):
+            asked.append(clock[0])
+            return window
+        fake = types.SimpleNamespace(time=lambda: clock[0], sleep=lambda s: None)
+        with mock.patch.multiple(emulator, _guest_health=health, _start_window=start_window, time=fake,
+                                 _sdir=lambda eng, args: "/x"):
+            return emulator._wait_ready(None, None, seconds), asked
+
+    def test_the_boot_power_status_is_enough(self):
+        got, asked = self.ready([(None, [], None), (358, self.HOME, "Normal Power On")])
+        self.assertTrue(got["ok"])
+        self.assertIn("Normal Power On", got["summary"])
+        self.assertEqual(asked, [])
+
+    def test_without_it_a_start_window_counts_once_the_apps_have_settled(self):
+        got, asked = self.ready([(306, self.HOME[:2], None), (306, self.HOME, None)], window="AppHomeMenu")
+        self.assertTrue(got["ok"])
+        self.assertEqual(asked, [15.0])          # not at the first sight of the HOME app
+        self.assertIn("no boot power status", got["summary"])
+
+    def test_a_black_screen_is_not_ready(self):
+        self.assertFalse(self.ready([(306, self.HOME, None)])[0]["ok"])
+        got, asked = self.ready([(599, ["dhxm"], None)], window="AppHomeMenu")
+        self.assertFalse(got["ok"])
+        self.assertEqual(asked, [])
+
+    def test_a_lost_connection_is_not_ready_yet(self):
+        lost = ConnectionResetError(104, "Connection reset by peer")
+        self.assertTrue(self.ready([lost, (358, self.HOME, "Normal Power On")])[0]["ok"])
+        got, _ = self.ready([lost])
+        self.assertFalse(got["ok"])
+        self.assertIn("Connection reset", got["reason"])
+
+    def test_a_restarted_interface_has_to_settle_again(self):
+        got, asked = self.ready([(275, self.HOME, None), (534, self.HOME, None)], window="AppStandBy")
+        self.assertTrue(got["ok"])
+        self.assertEqual(asked, [15.0])
 
 
 class ScenarioTest(unittest.TestCase):

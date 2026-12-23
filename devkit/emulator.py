@@ -181,22 +181,47 @@ def _guest_health(eng, sdir, timeout=15.0):
     return health
 
 
+def _start_window(eng, sdir):
+    """"AppHomeMenu" or "AppStandBy" (the start-up notice) if its window is on the panel."""
+    rc, out = _guest(eng, sdir, "export DISPLAY=:0 XAUTHORITY=/home/meego/.Xauthority; "
+                     "for w in AppHomeMenu AppStandBy; do xwininfo -name $w 2>/dev/null | "
+                     "grep -q IsViewable && echo window:$w; done")
+    seen = [l.strip()[7:] for l in out.splitlines() if l.strip().startswith("window:")]
+    return seen[0] if seen else None
+
+
 def _wait_ready(eng, args, seconds):
-    """Ready = UISH up, its boot power status logged and the HOME app running."""
+    """Ready = UISH up, the HOME app running and UISH's boot power status logged.
+
+    Without KVM the guest's log service can start after UISH has sent that line, and then
+    it is nowhere. So a start-up window (HOME, or the notice before it) also counts, once
+    no more OEM apps are starting."""
     sdir = _sdir(eng, args)
     end = time.time() + seconds
     last = "no serial shell yet"
+    before = None
     while time.time() < end:
         try:
-            h = _guest_health(eng, sdir, timeout=10)
-        except DevkitError as err:
-            last = err.message
+            h = _guest_health(eng, sdir, timeout=30)
+        except (DevkitError, OSError) as err:       # OSError: the shell's socket closed early in the boot
+            last = getattr(err, "message", None) or str(err)
             time.sleep(3)
             continue
         if h["uish_pid"] and h["boot_power"] and "AppHomeMenu" in h["apps"]:
             h.update(ok=True, summary="UISH pid %d, %s, %d OEM apps"
                      % (h["uish_pid"], h["boot_power"], len(h["apps"])))
             return h
+        apps, settled = (h["uish_pid"], sorted(h["apps"])), False
+        if h["uish_pid"] and "AppHomeMenu" in h["apps"] and apps == before:
+            try:
+                settled = _start_window(eng, sdir)
+            except (DevkitError, OSError):
+                pass
+        if settled:
+            h.update(ok=True, summary="UISH pid %d, %s in view, %d OEM apps (no boot power status in the log)"
+                     % (h["uish_pid"], settled, len(h["apps"])))
+            return h
+        before = apps
         last = "UISH %s, boot power %s, %d apps" % (h["uish_pid"], h["boot_power"], len(h["apps"]))
         time.sleep(3)
     return {"ok": False, "reason": "after %d s: %s" % (seconds, last)}

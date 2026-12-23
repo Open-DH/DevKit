@@ -6,10 +6,15 @@
 # An inittab "wait" entry just before uxlaunch, so UISH starts only once the
 # virtual devices it opens once at start-up exist:
 #
-# 1. the input bridge's "Dial Encoders" node (at most 5 s): UISH opens the dial
+# 1. the final serial ports (at most 120 s). The kernel registers ttyS0-3 twice: 8250
+#    adds them at the PC's usual addresses, then 8250_pnp removes each one and adds it
+#    again. udev loads both in the background, so on some hosts, and without KVM, UISH
+#    opened the MICOM port in between, kept a dead port and never showed HOME. A shell
+#    on ttyS0 loses its connection the same way; its inittab entry comes after this one;
+# 2. the input bridge's "Dial Encoders" node (at most 60 s): UISH opens the dial
 #    when it starts, so a bridge that came up late left the factory UI without
 #    the knob until the next boot (both are started by init in parallel);
-# 2. /dev/ttyAM3 in the snapshot-capable MICOM layout (below).
+# 3. /dev/ttyAM3 in the snapshot-capable MICOM layout (below).
 #
 # The DIS has a rear-LCD controller link on the PCH UART ttyAM3. UISH and the
 # apps it starts open it, but in the QEMU guest nothing ever crosses it (every
@@ -64,7 +69,46 @@ def hold():
             time.sleep(1)
 
 
-def wait_for_dial(seconds=5.0):
+def pnp_ports(base="/sys/bus/pnp/devices"):
+    """Names of the serial ports the machine describes itself (as 00:08)."""
+    out = []
+    try:
+        names = os.listdir(base)
+    except OSError:
+        return out
+    for name in names:
+        try:
+            ids = open(os.path.join(base, name, "id")).read().split()
+        except IOError:
+            continue
+        if "PNP0501" in ids or "PNP0500" in ids:
+            out.append(name)
+    return sorted(out)
+
+
+def final_ports(base="/sys/class/tty"):
+    """Names of the devices behind the ttyS nodes: "serial8250" until 8250_pnp has them."""
+    try:
+        names = [n for n in os.listdir(base) if n.startswith("ttyS")]
+    except OSError:
+        return []
+    return [os.path.basename(os.path.realpath(os.path.join(base, n, "device"))) for n in names]
+
+
+def wait_for_serial(seconds=120.0):
+    os.system("/sbin/modprobe 8250_pnp >/dev/null 2>&1")
+    want = pnp_ports()
+    end = time.time() + seconds
+    while [p for p in want if p not in final_ports()]:
+        if time.time() >= end:
+            return False
+        time.sleep(0.1)
+    # udev gives the new nodes their factory names, access and raw mode
+    os.system("/sbin/udevadm settle --timeout=30 >/dev/null 2>&1")
+    return True
+
+
+def wait_for_dial(seconds=60.0):
     end = time.time() + seconds
     while time.time() < end:
         try:
@@ -76,10 +120,10 @@ def wait_for_dial(seconds=5.0):
     return False
 
 
-def mark_boot():
+def mark(what):
     try:
         f = open(LOG, "a")
-        f.write("%s %s uptime %s\n" % (time.strftime("%b %d %H:%M:%S"), BOOT_MARK,
+        f.write("%s %s uptime %s\n" % (time.strftime("%b %d %H:%M:%S"), what,
                                        open("/proc/uptime").read().split()[0]))
         f.close()
     except (IOError, OSError):
@@ -88,8 +132,11 @@ def mark_boot():
 
 def main():
     if "--daemon" in sys.argv:
-        mark_boot()
-        wait_for_dial()
+        mark(BOOT_MARK)
+        serial = wait_for_serial()
+        dial = wait_for_dial()
+        mark("opendh-qemu-gate: serial %s, dial %s," % (serial and "ready" or "NOT READY",
+                                                       dial and "ready" or "NOT READY"))
     if not wanted():
         return 0
     if "--daemon" in sys.argv:
