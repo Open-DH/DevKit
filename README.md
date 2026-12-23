@@ -54,14 +54,14 @@ Edit `opendh_apps/hello/src/main.c` and repeat `emulator run hello`: the guest k
 | | |
 |---|---|
 | [Getting started](docs/getting-started.md) | both paths above, step by step |
-| [Firmware images](docs/firmware.md) | which files you need, how they are checked |
-| [Regions](docs/regions.md) | what has been tried on each region, how to add yours |
+| [Firmware images](docs/firmware.md) | which files you need, how they are checked, other regions |
 | [Your first app](docs/first-app.md) | change the sample, make your own, test it |
 | [Emulator](docs/emulator.md) | every command, keys, scenarios, snapshots, reset |
 | [Test suites for your own product](docs/suites.md) | run your repository's checks here; the simulated phone adapter |
 | [App kit](opendh_kit/README.md) | the rules an app follows and the code that does it for you |
 | [Compiler](docs/sdk.md) | what is downloaded, and use from another build system |
 | [What works and what does not](docs/support.md) | tested versions, simulated parts, limits |
+| [Regions](docs/regions.md) | what has been tried on each region, how to add yours |
 | [Troubleshooting](docs/troubleshooting.md) | |
 
 OpenDH is not affiliated with or endorsed by Hyundai, Genesis or LG.
