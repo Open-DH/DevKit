@@ -36,8 +36,16 @@ A *profile* (`qemu/profiles/*.json`) names the three files and pins their SHA-25
 reports each file as `ok`, `missing` or `mismatch`. `emulator prepare` makes the same check and
 builds nothing unless all three match, so you always know which software you are testing on.
 
-The one tested profile is `usa-sop-10.031`: software `DH.USA.SOP.10.031` for the North American
-9.2-inch unit. Its hashes are those of the partition images as the vendor ships them.
+`genesisctl profile list` shows the profiles that come with the DevKit. `usa-sop-10.031` is the
+default; for another one, name it in both places:
+
+```sh
+./genesisctl profile check gcc-sop-014
+./genesisctl emulator --profile gcc-sop-014 prepare
+```
+
+The hashes are those of the partition images as the vendor ships them. [Regions](regions.md) says
+what has been tried on each.
 
 Mounting an image, even once, changes its hash although every file inside stays the same: the
 file system notes the time and counts the mount. Read images with `debugfs`, or work on a copy.
@@ -46,28 +54,8 @@ version. If a profile lists such a copy under `also_sha256`, it is accepted too.
 
 ## Other regions and versions
 
-Other software may work, but nobody has tried it with this DevKit. Do not mix files from
-different versions or regions. Make a profile for a complete set:
-
-```sh
-./genesisctl profile new my-profile --boot IMG/my/boot.raw --rootfs IMG/my/rootfs.raw \
-    --kernel IMG/my/vmlinuz --asset-root IMG -o my-profile.json
-./genesisctl emulator --profile my-profile.json --asset-root IMG prepare
-./genesisctl emulator --profile my-profile.json --asset-root IMG start --wait 300
-```
-
-The profile is marked UNVERIFIED, and its disk is kept apart from other profiles' disks by name.
-What may need changing, in the order worth checking:
-
-1. `partitions`: compare with `/etc/fstab` in your root image
-   (`debugfs -R "cat /etc/fstab" rootfs.raw`).
-2. `prepare` stops with a message if a file it must adapt is different, for example the X
-   configuration. Nothing in your image is changed.
-3. `micom_params.country`: the region code the vehicle controller would report. 1 is North
-   America and 0 is the kernel's default (Korea). Other codes are unknown to us. The simulated
-   controller also answers with country 1 (`qemu/stubs/micom_rules.json`, command `0204`);
-   change both, with `emulator start --rules MY_RULES.json`.
-4. The home screen's process and window names, which `--wait` and the tests look for.
+Do not mix files from different versions or regions. If your software is not in
+[the list](regions.md), make a profile for it: [add a region](regions.md#add-a-region).
 
 A profile contains only file names, hashes, sizes and settings, so you can share it. The images
 you cannot.

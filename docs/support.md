@@ -36,6 +36,9 @@ certify:
 - timing of the vehicle's controller, start-up time, heat or long-term stability;
 - that a program is safe or compatible with any vehicle.
 
+A result also belongs to one region's software. Korea and the Middle East start and run the sample
+app too: [regions](regions.md) has what was tried on each.
+
 ## Not included
 
 Tools that connect to or install on a vehicle, a phone-projection app, media apps, games, a launcher and
