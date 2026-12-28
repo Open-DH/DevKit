@@ -9,10 +9,11 @@ import sys
 import tarfile
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from devkit import sdk, devbundle
+from devkit import sdk, devbundle, standalone
 
 
 class Workflow(unittest.TestCase):
@@ -58,10 +59,12 @@ class Workflow(unittest.TestCase):
         shutil.copy(Path(self.sdk)/"sdk.json", fake)
         (fake/"bin/opendh-cc").symlink_to(shutil.which("gcc"))
         self.assertIn("ELF32", self.cli("build", "--sdk", str(fake), code=3)["error"]["hint"])
-        self.env["PATH"] = str(fake)
-        report = self.cli("doctor", code=3)
-        self.assertTrue(any(c["name"] == "make" and c["state"] == "missing" and c["fix"]
-                            for c in report["checks"]))
+
+    def test_missing_tool_is_named_with_a_fix(self):
+        which = shutil.which
+        with mock.patch.object(shutil, "which", lambda name, *a, **k: None if name == "make" else which(name, *a, **k)):
+            rows = standalone.checks("usa-sop-10.031", None, None)
+        self.assertTrue(any(c["name"] == "make" and c["state"] == "missing" and c["fix"] for c in rows))
 
     def test_inconsistent_metadata(self):
         p = self.cwd/"app.manifest"
