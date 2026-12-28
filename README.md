@@ -21,6 +21,8 @@ nothing here connects to a vehicle or installs anything on one.
 
 > **Developer preview.** The code is open source: see [license and names](#license-and-names).
 
+See [External applications](docs/external-apps.md) for the standalone project workflow.
+
 ## Start without firmware
 
 The DevKit runs on Linux. On Windows it runs in WSL 2, on a Mac in a Linux virtual machine:
@@ -76,7 +78,7 @@ Copyright 2026 OpenDH Contributors.
 | DevKit tools, emulator, tests: every file not listed below | [Apache-2.0](LICENSE) |
 | App Kit code that is built into your app (`opendh_kit/hu/`) | [Apache-2.0](LICENSE) or [MIT](LICENSES/MIT.txt), your choice |
 | Examples (`opendh_apps/hello/`, `examples/`) | [MIT](LICENSES/MIT.txt) |
-| App template (`opendh_kit/templates/`) and what `genesisctl app new` makes from it | [MIT-0](LICENSES/MIT-0.txt): your app is yours, no notice needed |
+| App template (`opendh_kit/templates/`), project starter (`devkit/starter/`) and what `genesisctl app new` or `app create` makes from them | [MIT-0](LICENSES/MIT-0.txt): your app is yours, no notice needed |
 | Documentation | [CC BY 4.0](LICENSES/CC-BY-4.0.txt); code samples inside it are Apache-2.0 |
 | OpenDH name and logo | Not licensed: [names and logos](TRADEMARKS.md) |
 

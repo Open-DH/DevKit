@@ -1,0 +1,4 @@
+/out/
+/local.ini
+__pycache__/
+*.pyc
