@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.dirname(HERE), HERE]
 HOST = ["test_cli", "test_emulator", "test_sdk", "test_cpc200_sim", "test_suites", "test_micom_model",
         "test_update"]
-SDK = ["test_build"]
+SDK = ["test_build", "test_project"]
 
 
 def flatten(suite):
@@ -51,7 +51,7 @@ def main():
     for t, why in res.skipped:
         print("skipped %s: %s" % (t.id(), why))
     if not a.sdk:
-        print("not run: test_build (add --sdk after `genesisctl sdk setup`)")
+        print("not run: test_build, test_project (add --sdk after `genesisctl sdk setup`)")
     print("not run: the emulator suites (`genesisctl emulator test`; they need firmware images)")
     ok = tests and res.testsRun == len(tests) and not bad and not (a.strict and res.skipped)
     print("PASS" if ok else "FAIL")
